@@ -219,8 +219,12 @@ export async function openHost() {
     const params = new URLSearchParams(location.search);
     if (params.has('login')) {
       const code = params.get('login');
-      message(errorMessage(new Error(code)));
+      const githubStatus = params.get('github_status')?.match(/^(0|[1-5]\d\d)\/(0|[1-5]\d\d)$/);
+      message(code === 'oauth_profile' && githubStatus ? text('oauthProfileStatus', {
+        profile: githubStatus[1], token: githubStatus[2]
+      }) : errorMessage(new Error(code)));
       params.delete('login');
+      params.delete('github_status');
       const search = params.size ? `?${params}` : '';
       history.replaceState(null, '', `${location.pathname}${search}${location.hash}`);
     }

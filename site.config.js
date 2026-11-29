@@ -42,6 +42,7 @@ const messages = {
     application: '申请开服',
     loginRequired: '使用 GitHub 登录后提交开服申请。',
     login: '使用 GitHub 登录',
+    oauthProfileStatus: '暂时无法读取 GitHub 账号。账号接口状态 {profile}，令牌校验状态 {token}。',
     logout: '退出登录',
     account: '已登录为 @{login}',
     type: '服务器类型',
