@@ -1,0 +1,25 @@
+name: Request EastStar Pages publication
+on:
+  push:
+    branches: [main]
+permissions: {}
+jobs:
+  request:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger publication from EastStar
+        env:
+          EASTSTAR_DEPLOY_TOKEN: ${{ secrets.EASTSTAR_DEPLOY_TOKEN }}
+        shell: bash
+        run: |
+          test -n "$EASTSTAR_DEPLOY_TOKEN"
+          printf '{"ref":"main","inputs":{"web_sha":"%s"}}' "$GITHUB_SHA" |
+            curl --fail --silent --show-error --retry 3 --max-time 20 \
+              --output /dev/null \
+              --request POST \
+              --header 'Accept: application/vnd.github+json' \
+              --header 'Content-Type: application/json' \
+              --header 'X-GitHub-Api-Version: 2026-03-10' \
+              --header "Authorization: Bearer $EASTSTAR_DEPLOY_TOKEN" \
+              --data-binary @- \
+              'https://api.github.com/repos/superwfox/EastStar/actions/workflows/publish.yml/dispatches'
