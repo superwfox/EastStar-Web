@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>EastStar 设计语言</title>
+    <link rel="stylesheet" href="eaststar-ui.css">
+    <link rel="stylesheet" href="reference.css">
+  </head>
+  <body class="es-ui reference" id="top">
+    <header class="shell">
+      <nav class="es-shape es-navbar" aria-label="设计语言导航">
+        <a class="es-nav-brand" href="#top">
+          <span class="es-shape brand-mark" aria-hidden="true"></span>
+          EastStar
+        </a>
+        <div class="nav-items">
+          <a class="es-shape es-nav-link" href="#foundations" aria-current="location">设计基础</a>
+          <a class="es-shape es-nav-link" href="#cards">卡片</a>
+          <a class="es-shape es-nav-link" href="#controls">控件</a>
+          <a class="es-shape es-nav-link" href="#guidance">功能指引</a>
+        </div>
+        <a class="es-shape es-nav-link nav-spec" href="#reuse">
+          复用规范 <span aria-hidden="true">↓</span>
+        </a>
+      </nav>
+    </header>
+
+    <main class="shell">
+      <section class="foundations" id="foundations" aria-labelledby="page-title">
+        <div class="intro">
+          <div>
+            <h1 id="page-title">EastStar 设计语言</h1>
+            <p>带缺口的平行四边形贯穿组件。奶油色铺底，金黄色标记主操作。</p>
+          </div>
+          <figure class="geometry">
+            <div class="geometry-frame" aria-hidden="true">
+              <span class="es-shape geometry-fill"><span></span></span>
+            </div>
+            <figcaption>
+              <strong>轮廓</strong>
+              <span>两侧向右倾斜</span>
+              <span>右上角向内回切</span>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="palette" aria-labelledby="palette-title">
+          <h2 id="palette-title">色彩与面积</h2>
+          <div class="palette-strip" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <dl class="palette-legend">
+            <div><dt>奶油色 <code>#FEF3E2</code></dt><dd>约 65% · 页面和大面积表面</dd></div>
+            <div><dt>金黄色 <code>#F4AE52</code></dt><dd>约 24% · 主操作和当前区域</dd></div>
+            <div><dt>焦橙色 <code>#D4621A</code></dt><dd>约 7% · 标记和错误描边</dd></div>
+            <div><dt>深棕色 <code>#2A1A0E</code></dt><dd>约 4% · 文字、导航和指引</dd></div>
+          </dl>
+        </div>
+      </section>
+
+      <section class="spec-section" id="cards" aria-labelledby="cards-title">
+        <div class="section-head">
+          <h2 id="cards-title">卡片</h2>
+          <p>按内容分级，从章节到单项信息逐级减小缺口与内距。</p>
+        </div>
+        <div class="card-samples">
+          <div>
+            <p class="sample-label">大卡片 <span>一级容器</span></p>
+            <article class="es-shape es-card es-card--large large-sample">
+              <div>
+                <h3>专用服务器</h3>
+                <p>配置启动参数，管理你的社区服务器。</p>
+                <a class="es-shape es-button es-button--primary" href="#edittext">
+                  配置服务器名称 <span class="arrow-icon" aria-hidden="true"></span>
+                </a>
+              </div>
+              <div class="es-shape es-card es-card--small es-card--accent nested-sample">
+                <p>启动配置</p>
+                <span class="es-shape status-label">已就绪</span>
+              </div>
+            </article>
+          </div>
+          <div>
+            <p class="sample-label">中卡片 <span>功能分组</span></p>
+            <article class="es-shape es-card es-card--medium es-card--accent medium-sample">
+              <h3>服务器列表</h3>
+              <p>集中查看社区服与专用服。</p>
+              <a class="es-shape es-button es-button--text" href="#guidance">
+                打开列表指引 <span class="arrow-icon" aria-hidden="true"></span>
+              </a>
+            </article>
+          </div>
+          <div>
+            <p class="sample-label">小卡片 <span>单项信息</span></p>
+            <article class="es-shape es-card es-card--small port-sample">
+              <h3>UDP 端口</h3>
+              <code>37015</code>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="spec-section" id="controls" aria-labelledby="controls-title">
+        <div class="section-head">
+          <h2 id="controls-title">控件</h2>
+          <p>保留斜边与缺口的识别度，给文字和图标留足内距。</p>
+        </div>
+        <div class="control-samples">
+          <div class="button-samples">
+            <h3>按钮</h3>
+            <div class="button-row">
+              <div>
+                <p class="sample-label">主按钮</p>
+                <button class="es-shape es-button es-button--primary" type="submit" form="name-preview">
+                  保存服务器显示名称 <span class="arrow-icon" aria-hidden="true"></span>
+                </button>
+              </div>
+              <div>
+                <p class="sample-label">次按钮</p>
+                <button class="es-shape es-button" type="reset" form="name-preview">重置示例</button>
+              </div>
+              <div>
+                <p class="sample-label">文字按钮</p>
+                <a class="es-shape es-button es-button--text" href="#reuse">查看规范</a>
+              </div>
+              <div>
+                <p class="sample-label">图标</p>
+                <a class="es-shape es-button es-button--icon" href="#guidance" aria-label="查看功能指引">
+                  <span class="help-icon" aria-hidden="true">?</span>
+                </a>
+              </div>
+            </div>
+
+            <h4>主按钮状态</h4>
+            <div class="state-row">
+              <div><span class="es-shape es-button es-button--primary">保存</span><span>默认</span></div>
+              <div><span class="es-shape es-button es-button--primary" data-preview="hover">保存</span><span>悬停</span></div>
+              <div><span class="es-shape es-button es-button--primary" data-preview="active">保存</span><span>按下</span></div>
+              <div><span class="es-shape es-button es-button--primary" data-preview="focus">保存</span><span>聚焦</span></div>
+              <div><button class="es-shape es-button es-button--primary" type="button" disabled>保存</button><span>禁用</span></div>
+            </div>
+          </div>
+
+          <div id="edittext" class="edit-samples">
+            <h3>EditText</h3>
+            <form id="name-preview" class="field-grid" novalidate>
+              <div class="es-field">
+                <label class="es-field-label" for="server-name">服务器显示名称</label>
+                <div class="es-shape es-edit">
+                  <input id="server-name" required autocomplete="off" placeholder="例如 EastStar 社区服务器" aria-describedby="name-hint">
+                </div>
+                <p class="es-field-hint" id="name-hint" role="status">输入 2–24 个字符</p>
+              </div>
+              <div class="es-field">
+                <span class="es-field-label">聚焦</span>
+                <div class="es-shape es-edit" data-preview="focus"><span class="sample-value sample-caret">EastStar 社区服务器</span></div>
+                <p class="es-field-hint">深棕描边与可见焦点环</p>
+              </div>
+              <div class="es-field">
+                <label class="es-field-label" for="invalid-name">错误</label>
+                <div class="es-shape es-edit">
+                  <input id="invalid-name" value="E" readonly aria-invalid="true" aria-describedby="invalid-hint">
+                </div>
+                <p class="es-field-hint" id="invalid-hint">名称至少需要 2 个字符</p>
+              </div>
+              <div class="es-field">
+                <label class="es-field-label" for="disabled-name">禁用</label>
+                <div class="es-shape es-edit">
+                  <input id="disabled-name" value="EastStar 社区服务器" disabled>
+                </div>
+                <p class="es-field-hint">保留标签与已填写内容</p>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="spec-section" id="guidance" aria-labelledby="guidance-title">
+        <div class="section-head">
+          <h2 id="guidance-title">功能指引</h2>
+          <p>消息气泡使用单色平面，小尾尖对准触发控件。</p>
+        </div>
+        <div class="guidance-layout">
+          <div class="es-shape guide-stage">
+            <div class="guide-workspace es-guide-backdrop" id="guide-workspace">
+              <h3>服务器列表</h3>
+              <div class="workspace-row"><span id="sample-server-name">EastStar 社区服务器</span><span>社区服</span></div>
+              <div class="workspace-row"><span>本地测试服务器</span><span>专用服</span></div>
+              <div class="workspace-row"><span>练习场服务器</span><span>社区服</span></div>
+            </div>
+            <div class="guide-actions">
+              <button id="guide-toggle" class="es-shape es-button es-button--primary" type="button" aria-expanded="true" aria-controls="server-guide">
+                如何添加服务器 <span class="help-icon" aria-hidden="true">?</span>
+              </button>
+              <div class="guide-reveal" id="server-guide">
+                <aside class="es-shape es-guide" aria-labelledby="server-guide-title">
+                  <h3 id="server-guide-title">添加服务器</h3>
+                  <p>填写显示名称与连接地址，即可将服务器添加到列表。</p>
+                  <button class="es-guide-dismiss" type="button" id="guide-dismiss">知道了</button>
+                </aside>
+              </div>
+            </div>
+          </div>
+          <div class="guidance-notes">
+            <h3>放置与关闭</h3>
+            <p>气泡靠近目标控件，留出主体内容的阅读空间。背景仅在指引附近轻微模糊。</p>
+            <p>再次点击触发控件、选择「知道了」或在指引内按 <kbd>Esc</kbd> 即可收起。</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="spec-section reuse" id="reuse" aria-labelledby="reuse-title">
+        <div class="section-head">
+          <h2 id="reuse-title">复用规范</h2>
+          <p>用组件的实际绘制面积和当前层级决定填色。</p>
+        </div>
+        <div class="reuse-grid">
+          <div>
+            <h3>轮廓尺寸</h3>
+            <table>
+              <thead><tr><th scope="col">组件</th><th scope="col">斜边横移</th><th scope="col">缺口宽 × 深</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">大卡片</th><td>36 px</td><td>50 × 12 px</td></tr>
+                <tr><th scope="row">中卡片</th><td>28 px</td><td>36 × 10 px</td></tr>
+                <tr><th scope="row">小卡片</th><td>16 px</td><td>23 × 7 px</td></tr>
+                <tr><th scope="row">NavBar 外框</th><td>12 px</td><td>30 × 7 px</td></tr>
+                <tr><th scope="row">导航项</th><td>6 px</td><td>12 × 4 px</td></tr>
+                <tr><th scope="row">按钮 / EditText</th><td>8 px</td><td>16 × 5 px</td></tr>
+                <tr><th scope="row">图标按钮</th><td>8 px</td><td>11 × 5 px</td></tr>
+                <tr><th scope="row">消息气泡</th><td>13 px</td><td>22 × 6 px</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="usage">
+            <h3>表面与嵌套</h3>
+            <ul>
+              <li>从奶油色底面开始。一级卡片用轮廓划分，较小的当前分组可用金黄色占位。</li>
+              <li>金黄容器内的子块回到奶油色。焦橙用在小标记、状态描边和缺口提示。</li>
+              <li>奶油色、金黄色表面用深棕文字。深棕导航与气泡用奶油色文字。</li>
+              <li>面积比例是起点。绘制面积增大时优先增加底色，并保留同一区域的主操作层级。</li>
+            </ul>
+            <h3>接入样式</h3>
+            <p>引入 <a href="eaststar-ui.css" download>eaststar-ui.css</a>，将组件放入 <code>.es-ui</code> 容器。形状来自 <code>.es-shape</code>，组件类负责内距、尺寸和状态。</p>
+            <pre><code>&lt;button class="es-shape es-button es-button--primary"&gt;
+  保存服务器显示名称
+&lt;/button&gt;</code></pre>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const navLinks = document.querySelectorAll('.es-nav-link');
+
+      function syncNavigation() {
+        const target = document.getElementById(location.hash.slice(1));
+        const section = target?.closest('main > section')?.id ?? 'foundations';
+        for (const link of navLinks) {
+          if (link.hash === `#${section}`) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
+
+      addEventListener('hashchange', syncNavigation);
+      syncNavigation();
+
+      const form = document.getElementById('name-preview');
+      const nameInput = document.getElementById('server-name');
+      const nameHint = document.getElementById('name-hint');
+      const defaultHint = nameHint.textContent;
+      const sampleName = document.getElementById('sample-server-name');
+      const defaultSampleName = sampleName.textContent;
+
+      function clearNameStatus() {
+        nameInput.removeAttribute('aria-invalid');
+        nameHint.textContent = defaultHint;
+      }
+
+      nameInput.addEventListener('input', clearNameStatus);
+      form.addEventListener('reset', () => {
+        clearNameStatus();
+        sampleName.textContent = defaultSampleName;
+      });
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const name = nameInput.value.trim();
+        const length = Array.from(name).length;
+        const invalid = length < 2 || length > 24;
+        if (invalid) {
+          nameInput.setAttribute('aria-invalid', 'true');
+          nameHint.textContent = '错误 · 名称须为 2–24 个字符';
+          nameInput.focus();
+        } else {
+          nameInput.removeAttribute('aria-invalid');
+          sampleName.textContent = name;
+          nameHint.textContent = '名称已更新到下方示例';
+        }
+      });
+
+      const guideToggle = document.getElementById('guide-toggle');
+      const guide = document.getElementById('server-guide');
+      const guideWorkspace = document.getElementById('guide-workspace');
+
+      function setGuideOpen(open) {
+        guideToggle.setAttribute('aria-expanded', String(open));
+        guideWorkspace.classList.toggle('es-guide-backdrop', open);
+        guide.hidden = !open;
+      }
+
+      function closeGuide() {
+        setGuideOpen(false);
+        guideToggle.focus({ preventScroll: true });
+      }
+
+      guideToggle.addEventListener('click', () => setGuideOpen(guide.hidden));
+      document.getElementById('guide-dismiss').addEventListener('click', closeGuide);
+      document.querySelector('.guide-actions').addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !guide.hidden) closeGuide();
+      });
+    </script>
+  </body>
+</html>

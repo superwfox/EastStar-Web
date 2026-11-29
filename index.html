@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="泰坦陨落 2 社区客户端与专用服务器">
+    <title>泰坦陨落 2 社区</title>
+    <link rel="icon" href="assets/EastStar.ico" type="image/x-icon">
+    <link rel="stylesheet" href="refer/eaststar-ui.css">
+    <link rel="stylesheet" href="site.css">
+    <script type="module" src="site.js"></script>
+  </head>
+  <body class="es-ui">
+    <header class="site-shell site-header">
+      <nav class="es-shape es-navbar" aria-label="主导航">
+        <a class="es-nav-brand" href="#home" data-page-link="home">
+          <img src="assets/EastStar.ico" width="38" height="38" alt="">
+          <span data-brand></span>
+        </a>
+        <div class="site-nav-links">
+          <a class="es-shape es-nav-link" href="#home" data-page-link="home" data-copy="home" aria-current="page"></a>
+          <a class="es-shape es-nav-link" href="#host" data-page-link="host" data-copy="host"></a>
+          <button class="es-shape es-nav-link nav-download" type="button" data-download data-copy="download" aria-haspopup="dialog"></button>
+          <a class="es-shape es-nav-link" href="#servers" data-page-link="servers" data-copy="servers"></a>
+          <a class="es-shape es-nav-link" data-link="docs" data-copy="docs" target="_blank" rel="noopener noreferrer"></a>
+        </div>
+      </nav>
+    </header>
+
+    <main class="site-shell">
+      <section data-page="home" aria-labelledby="hero-title">
+        <div class="hero es-shape">
+          <div class="hero-scene" aria-hidden="true">
+            <div class="hero-graphic"><i></i><i></i><i></i></div>
+            <div id="hero-media" class="hero-media"></div>
+            <div class="hero-shade"></div>
+            <div id="hero-sweep" class="hero-sweep"></div>
+          </div>
+          <div id="slide-copy" class="hero-copy">
+            <p class="hero-brand" data-brand></p>
+            <h1 id="hero-title"></h1>
+            <p id="hero-detail" class="hero-detail"></p>
+            <div class="hero-actions">
+              <button class="es-shape es-button es-button--primary" type="button" data-download data-copy="download" aria-haspopup="dialog"></button>
+              <a class="es-shape es-button hero-secondary" href="#servers" data-page-link="servers" data-copy="servers"></a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-bar">
+          <div id="slide-choices" class="slide-choices" role="group" aria-label="首页焦点"></div>
+          <button id="slide-pause" class="es-shape es-button es-button--icon" type="button"></button>
+        </div>
+      </section>
+
+      <section class="site-page" data-page="host" aria-labelledby="host-title" hidden>
+        <div class="page-heading">
+          <h1 id="host-title" data-copy="host"></h1>
+          <p data-copy="hostLead"></p>
+        </div>
+        <article class="es-shape es-card es-card--large preparation">
+          <div>
+            <h2 data-copy="preparation"></h2>
+            <p data-copy="preparationText"></p>
+          </div>
+          <div class="preparation-options">
+            <div class="es-shape es-card es-card--small es-card--accent">
+              <h3 data-copy="publicDevice"></h3>
+              <p data-copy="publicDeviceText"></p>
+            </div>
+            <div class="es-shape es-card es-card--small">
+              <h3 data-copy="frp"></h3>
+              <p data-copy="frpText"></p>
+            </div>
+          </div>
+        </article>
+
+        <div class="section-heading">
+          <h2 data-copy="application"></h2>
+        </div>
+        <article class="es-shape es-card es-card--medium application-card">
+          <div class="account-bar">
+            <p id="account-status" role="status" data-copy="loading"></p>
+            <a id="login" class="es-shape es-button es-button--primary" href="/api/site/auth/github" data-copy="login" hidden></a>
+            <button id="logout" class="es-shape es-button es-button--text" type="button" data-copy="logout" hidden></button>
+          </div>
+          <form id="application-form" hidden>
+            <fieldset id="server-types" class="server-types">
+              <legend data-copy="type"></legend>
+              <label class="es-shape type-choice">
+                <input name="type" type="radio" value="casual" checked>
+                <span><strong data-copy="casual"></strong><small data-copy="casualText"></small></span>
+              </label>
+              <label class="es-shape type-choice">
+                <input name="type" type="radio" value="formal">
+                <span><strong data-copy="formal"></strong><small data-copy="formalText"></small></span>
+              </label>
+            </fieldset>
+            <div class="fields">
+              <label class="es-field">
+                <span class="es-field-label" data-copy="address"></span>
+                <span class="es-shape es-edit"><input name="host" placeholder="play.example.com" maxlength="253" required></span>
+              </label>
+              <label class="es-field">
+                <span class="es-field-label" data-copy="port"></span>
+                <span class="es-shape es-edit"><input name="port" placeholder="37015" type="number" inputmode="numeric" min="1" max="65535" required></span>
+              </label>
+              <label class="es-field">
+                <span class="es-field-label" data-copy="name"></span>
+                <span class="es-shape es-edit"><input name="name" minlength="2" maxlength="48" required></span>
+              </label>
+              <label class="es-field">
+                <span class="es-field-label" data-copy="qq"></span>
+                <span class="es-shape es-edit"><input name="qq" maxlength="160"></span>
+              </label>
+              <label class="es-field field-wide">
+                <span class="es-field-label" data-copy="intro"></span>
+                <span class="es-shape es-edit"><textarea name="description" rows="2" maxlength="300"></textarea></span>
+              </label>
+            </div>
+            <div class="form-actions">
+              <button id="submit-application" class="es-shape es-button es-button--primary" type="submit" data-copy="submit"></button>
+              <button id="cancel-edit" class="es-shape es-button es-button--text" type="button" data-copy="cancel" hidden></button>
+              <p class="small-copy" data-copy="publishFields"></p>
+            </div>
+          </form>
+          <p id="host-feedback" class="feedback" role="status" hidden></p>
+        </article>
+
+        <section id="my-servers" aria-labelledby="mine-title" hidden>
+          <div class="section-heading"><h2 id="mine-title" data-copy="mine"></h2></div>
+          <div id="my-server-list" class="records"></div>
+        </section>
+        <section id="review-servers" aria-labelledby="review-title" hidden>
+          <div class="section-heading"><h2 id="review-title" data-copy="review"></h2></div>
+          <div id="review-list" class="records"></div>
+        </section>
+      </section>
+
+      <section class="site-page" data-page="servers" aria-labelledby="servers-title" hidden>
+        <div class="page-heading">
+          <h1 id="servers-title" data-copy="servers"></h1>
+          <p data-copy="serverLead"></p>
+        </div>
+        <div class="status-toolbar">
+          <p id="server-summary" role="status" data-copy="loading"></p>
+          <button id="refresh-servers" class="es-shape es-button" type="button" data-copy="refresh"></button>
+        </div>
+        <div id="server-list" class="public-servers"></div>
+      </section>
+    </main>
+
+    <footer class="site-shell site-footer"><span data-brand></span><p data-copy="description"></p></footer>
+
+    <dialog id="download-dialog" class="download-dialog" aria-labelledby="download-title">
+      <div class="es-shape es-card download-sheet">
+        <div class="download-heading">
+          <div><h2 id="download-title" data-copy="downloadTitle"></h2><p data-copy="downloadDescription"></p></div>
+          <button id="close-download" class="es-shape es-button es-button--icon" type="button" aria-label="关闭">×</button>
+        </div>
+        <div class="download-options">
+          <a class="es-shape es-card es-card--small es-card--accent download-option" data-link="releases" target="_blank" rel="noopener noreferrer">
+            <strong data-copy="github"></strong><span data-copy="githubDownload"></span>
+          </a>
+          <a class="es-shape es-card es-card--small download-option" data-link="qq" target="_blank" rel="noopener noreferrer">
+            <strong data-copy="qqGroup"></strong><span data-copy="qqDownload"></span>
+          </a>
+        </div>
+      </div>
+    </dialog>
+  </body>
+</html>
