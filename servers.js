@@ -11,10 +11,6 @@ const myServers = document.getElementById('my-servers');
 const reviewServers = document.getElementById('review-servers');
 const myList = document.getElementById('my-server-list');
 const reviewList = document.getElementById('review-list');
-const reportSection = document.getElementById('review-reports');
-const reportPanel = document.getElementById('reports-panel');
-const reportList = document.getElementById('reports-list');
-const moreReports = document.getElementById('reports-more');
 const serverList = document.getElementById('server-list');
 const serverSummary = document.getElementById('server-summary');
 const refresh = document.getElementById('refresh-servers');
@@ -23,29 +19,28 @@ const fields = ['type', 'host', 'port', 'name', 'description', 'qq'];
 let editing = null;
 let hostVersion = 0;
 let keyVersion = 0;
-let nextReport = null;
 
-async function api(path, method = 'GET', data) {
+export async function api(path, method = 'GET', data, cache = 'no-store') {
   const response = await fetch(`/api/site/${path}`, {
     method,
     headers: data ? { 'Content-Type': 'application/json' } : undefined,
     body: data ? JSON.stringify(data) : undefined,
     credentials: 'same-origin',
-    cache: 'no-store'
+    cache
   });
   const result = await response.json().catch(() => null);
   if (!response.ok || !result) throw new Error(result?.error ?? 'unavailable');
   return result;
 }
 
-function element(tag, classes, label) {
+export function element(tag, classes, label) {
   const node = document.createElement(tag);
   if (classes) node.className = classes;
   if (label !== undefined) node.textContent = label;
   return node;
 }
 
-function button(label, appearance, action) {
+export function button(label, appearance, action) {
   const control = element('button', `es-shape es-button ${appearance}`, text(label));
   control.type = 'button';
   control.addEventListener('click', () => action(control));
@@ -57,7 +52,7 @@ function message(value = '') {
   feedback.textContent = value;
 }
 
-function errorMessage(error) {
+export function errorMessage(error) {
   return text(`errors.${Object.hasOwn(copy.errors, error.message) ? error.message : 'unavailable'}`);
 }
 
@@ -68,10 +63,9 @@ function setList(target, entries, render, emptyLabel) {
 function recordCard(record, isPublic) {
   const card = element('article', `es-shape es-card ${isPublic ? 'es-card--medium' : 'es-card--small'} record-card`);
   const heading = element('div', 'record-head');
-  const state = record.status === 'withdrawn' ? 'withdrawnState' : record.status;
   heading.append(element('h3', '', record.name || record.host));
-  if (state) {
-    const badge = element('span', 'es-shape record-state', text(state));
+  if (record.status) {
+    const badge = element('span', 'es-shape record-state', text(record.status));
     badge.dataset.state = record.status;
     heading.append(badge);
   }
@@ -205,42 +199,6 @@ function reviewCard(record) {
   card.append(actions);
   return card;
 }
-function reportCard(record) {
-  const card = element('article', 'es-shape es-card es-card--small record-card');
-  card.append(element('time', 'record-type', dateFormat.format(new Date(record.created_at * 1000))),
-    element('p', 'record-address', text('reportNames', {
-      reporter: record.reporter_name || text('unknownPlayer'),
-      target: record.target_name || text('unknownPlayer')
-    })),
-    element('p', 'record-type', text('reportLocation', { server: record.server_id, map: record.map })),
-    element('p', 'record-detail', record.reason));
-  return card;
-}
-
-async function loadReports(before = null) {
-  const version = hostVersion;
-  moreReports.disabled = true;
-  try {
-    const page = await api('review/reports' + (before == null ? '' : `?before=${before}`));
-    if (version !== hostVersion || reportSection.hidden) return;
-    nextReport = page.next;
-    if (before == null) setList(reportList, page.reports, reportCard, 'noReports');
-    else reportList.append(...page.reports.map(reportCard));
-    moreReports.hidden = nextReport == null;
-  } catch (error) {
-    if (version === hostVersion) message(errorMessage(error));
-  } finally {
-    moreReports.disabled = false;
-  }
-}
-
-reportPanel.addEventListener('toggle', () => {
-  if (reportPanel.open && !reportSection.hidden) void loadReports();
-});
-moreReports.addEventListener('click', () => {
-  if (nextReport != null) void loadReports(nextReport);
-});
-
 
 export async function openHost() {
   const version = ++hostVersion;
@@ -253,14 +211,6 @@ export async function openHost() {
     logout.hidden = !user;
     form.hidden = !user;
     myServers.hidden = !user;
-    reportSection.hidden = !user?.canReview;
-    if (user?.canReview && reportPanel.open) void loadReports();
-    if (!user?.canReview) {
-      reportPanel.open = false;
-      reportList.replaceChildren();
-      moreReports.hidden = true;
-      nextReport = null;
-    }
     reviewServers.hidden = !user?.canReview;
     accountStatus.textContent = user ? text('account', { login: user.login }) :
       text(loginAvailable ? 'loginRequired' : 'errors.oauth_unavailable');
@@ -285,7 +235,9 @@ export async function openHost() {
     }
     const [mine, reviews] = await Promise.all([api('applications'), user.canReview ? api('review') : null]);
     if (version !== hostVersion) return;
-    setList(myList, mine.applications, ownCard, 'noApplications');
+    const applications = mine.applications.filter(({ status }) => status !== 'withdrawn');
+    if (editing && !applications.some(({ id }) => id === editing.id)) resetForm();
+    setList(myList, applications, ownCard, 'noApplications');
     if (reviews) setList(reviewList, reviews.applications, reviewCard, 'noReviews');
   } catch (error) {
     if (version !== hostVersion) return;

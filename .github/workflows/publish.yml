@@ -1,4 +1,4 @@
-name: Request EastStar Pages publication
+name: Request EastStar Worker publication
 on:
   push:
     branches: [main]

@@ -10,7 +10,7 @@
     <link rel="stylesheet" href="site.css">
     <script type="module" src="site.js"></script>
   </head>
-  <body class="es-ui">
+  <body class="es-ui" data-page="home">
     <header class="site-shell site-header">
       <nav class="es-shape es-navbar" aria-label="主导航">
         <a class="es-nav-brand" href="#home" data-page-link="home">
@@ -22,37 +22,78 @@
           <a class="es-shape es-nav-link" href="#host" data-page-link="host" data-copy="host"></a>
           <button class="es-shape es-nav-link nav-download" type="button" data-download data-copy="download" aria-haspopup="dialog"></button>
           <a class="es-shape es-nav-link" href="#servers" data-page-link="servers" data-copy="servers"></a>
+          <a class="es-shape es-nav-link" href="#reports" data-page-link="reports" data-copy="reports"></a>
           <a class="es-shape es-nav-link" data-link="docs" data-copy="docs" target="_blank" rel="noopener noreferrer"></a>
         </div>
       </nav>
     </header>
 
-    <main class="site-shell">
-      <section data-page="home" aria-labelledby="hero-title">
-        <div class="hero es-shape">
+    <main>
+      <section class="home-page" data-page="home" aria-labelledby="hero-title">
+        <div class="hero">
           <div class="hero-scene" aria-hidden="true">
-            <div class="hero-graphic"><i></i><i></i><i></i></div>
-            <div id="hero-media" class="hero-media"></div>
+            <div id="hero-bleed" class="hero-bleed"></div>
+            <div id="hero-media" class="hero-media"><img src="assets/home/game-menu.webp" alt="" fetchpriority="high"></div>
             <div class="hero-shade"></div>
-            <div id="hero-sweep" class="hero-sweep"></div>
           </div>
-          <div id="slide-copy" class="hero-copy">
-            <p class="hero-brand" data-brand></p>
-            <h1 id="hero-title"></h1>
-            <p id="hero-detail" class="hero-detail"></p>
-            <div class="hero-actions">
-              <button class="es-shape es-button es-button--primary" type="button" data-download data-copy="download" aria-haspopup="dialog"></button>
-              <a class="es-shape es-button hero-secondary" href="#servers" data-page-link="servers" data-copy="servers"></a>
+          <div class="site-shell hero-content">
+            <div id="slide-copy" class="hero-copy">
+              <img class="hero-brandplate" src="assets/home/brandplate.webp" width="680" height="119" alt="" data-brand-image>
+              <div id="hero-caption" class="hero-caption">
+                <div class="hero-wipe-copy">
+                  <h1 id="hero-title"></h1>
+                  <p id="hero-detail" class="hero-detail"></p>
+                </div>
+                <div class="hero-sweep" aria-hidden="true"></div>
+              </div>
+              <div class="hero-actions">
+                <button class="es-shape es-button es-button--primary" type="button" data-download data-copy="download" aria-haspopup="dialog"></button>
+                <a class="es-shape es-button hero-secondary" href="#servers" data-page-link="servers" data-copy="servers"></a>
+              </div>
             </div>
           </div>
         </div>
-        <div class="carousel-bar">
-          <div id="slide-choices" class="slide-choices" role="group" aria-label="首页焦点"></div>
-          <button id="slide-pause" class="es-shape es-button es-button--icon" type="button"></button>
+        <div class="banner-join" aria-hidden="true">
+          <div id="hero-projection" class="pixel-transition hero-transition"></div>
+          <div id="install-top-projection" class="pixel-transition install-top-transition" data-direction="up"></div>
         </div>
+
+        <section class="install-scene" aria-labelledby="install-title">
+          <img class="install-background" src="assets/home/desert-background.webp" alt="" width="1536" height="1024" loading="lazy">
+          <div class="install-haze" aria-hidden="true"></div>
+          <div class="site-shell install-content">
+            <img class="install-foreground" src="assets/home/titan-foreground.webp" alt="" width="794" height="817" loading="lazy">
+            <article class="es-shape es-card install-card">
+              <h2 id="install-title" data-copy="installTitle"></h2>
+              <p data-copy="installLead"></p>
+              <div class="home-actions">
+                <button class="es-shape es-button es-button--primary" type="button" data-download data-copy="download" aria-haspopup="dialog"></button>
+                <a class="es-shape es-button" data-link="docs" data-copy="installGuide" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+            </article>
+          </div>
+          <div class="install-near-dune" aria-hidden="true"></div>
+        </section>
+        <div id="install-projection" class="pixel-transition install-transition" aria-hidden="true"></div>
+
+        <section class="community" aria-labelledby="community-title">
+          <div class="site-shell">
+            <article class="es-shape es-card community-card">
+              <div class="community-copy">
+                <h2 id="community-title" data-copy="communityTitle"></h2>
+                <p data-copy="communityLead"></p>
+                <a class="es-shape es-button es-button--primary" data-link="community" data-copy="communityLink" target="_blank" rel="noopener noreferrer"></a>
+              </div>
+              <a class="community-code" data-link="community" target="_blank" rel="noopener noreferrer">
+                <img src="assets/home/community-qq.png" width="296" height="296" loading="lazy" alt="QQ群邀请二维码">
+              </a>
+            </article>
+          </div>
+          <canvas id="community-embers" aria-hidden="true"></canvas>
+        </section>
       </section>
 
-      <section class="site-page" data-page="host" aria-labelledby="host-title" hidden>
+      <section class="site-shell site-page" data-page="host" aria-labelledby="host-title" hidden>
         <div class="page-heading">
           <h1 id="host-title" data-copy="host"></h1>
           <p data-copy="hostLead"></p>
@@ -134,18 +175,9 @@
           <div class="section-heading"><h2 id="review-title" data-copy="review"></h2></div>
           <div id="review-list" class="records"></div>
         </section>
-        <section id="review-reports" aria-labelledby="reports-title" hidden>
-          <details id="reports-panel">
-            <summary id="reports-title" data-copy="reports"></summary>
-            <div id="reports-list" class="records" aria-live="polite"></div>
-            <div class="record-actions">
-              <button id="reports-more" class="es-shape es-button" type="button" data-copy="moreReports" hidden></button>
-            </div>
-          </details>
-        </section>
       </section>
 
-      <section class="site-page" data-page="servers" aria-labelledby="servers-title" hidden>
+      <section class="site-shell site-page" data-page="servers" aria-labelledby="servers-title" hidden>
         <div class="page-heading">
           <h1 id="servers-title" data-copy="servers"></h1>
           <p data-copy="serverLead"></p>
@@ -156,9 +188,59 @@
         </div>
         <div id="server-list" class="public-servers"></div>
       </section>
+
+      <section class="site-shell site-page" data-page="reports" aria-labelledby="reports-title" hidden>
+        <div class="page-heading reports-heading">
+          <div><h1 id="reports-title" data-copy="reports"></h1><p id="reports-status" role="status"></p></div>
+          <div class="reports-toolbar">
+            <button id="refresh-reports" class="es-shape es-button" type="button" data-copy="refreshReports" hidden></button>
+            <div id="reports-switch" class="reports-switch" role="group" hidden>
+              <button class="es-shape es-button" type="button" data-report-view="reported" data-copy="reportedPlayers" aria-pressed="true" aria-controls="reports-list"></button>
+              <button class="es-shape es-button" type="button" data-report-view="banned" data-copy="bannedPlayers" aria-pressed="false" aria-controls="reports-list"></button>
+            </div>
+          </div>
+        </div>
+        <div id="report-player-search" class="es-shape es-card es-card--small report-player-search" hidden>
+          <form id="report-player-search-form" class="report-player-search-form">
+            <label class="es-field">
+              <span class="es-field-label" data-copy="findRegisteredPlayer"></span>
+              <span class="es-shape es-edit">
+                <input id="report-player-query" type="search" maxlength="80" required>
+              </span>
+            </label>
+            <button id="report-player-submit" class="es-shape es-button" type="submit" data-copy="searchPlayers"></button>
+          </form>
+          <p id="report-search-status" class="record-type" role="status" hidden></p>
+          <ul id="report-player-results" class="report-player-results" hidden></ul>
+        </div>
+        <div id="reports-list" class="reports-grid"></div>
+        <button id="reports-more" class="es-shape es-button" type="button" data-copy="moreReports" hidden></button>
+      </section>
     </main>
 
     <footer class="site-shell site-footer"><span data-brand></span><p data-copy="description"></p></footer>
+
+    <dialog id="report-detail-dialog" class="download-dialog report-detail-dialog" aria-labelledby="report-detail-title">
+      <div class="es-shape es-card download-sheet">
+        <div class="download-heading">
+          <div><h2 id="report-detail-title"></h2><p id="report-detail-meta" hidden></p></div>
+          <button id="close-report-detail" class="es-shape es-button es-button--icon" type="button">×</button>
+        </div>
+        <p id="report-detail-reason" class="record-detail"></p>
+      </div>
+    </dialog>
+
+    <dialog id="report-action-dialog" class="download-dialog" aria-labelledby="report-action-title" aria-describedby="report-action-description">
+      <div class="es-shape es-card download-sheet">
+        <h2 id="report-action-title"></h2>
+        <p id="report-action-description" class="record-detail"></p>
+        <p id="report-action-error" class="record-type" role="status" hidden></p>
+        <form method="dialog" class="record-actions report-confirm-actions">
+          <button class="es-shape es-button" type="submit" data-copy="cancelReportAction" autofocus></button>
+          <button id="report-action-confirm" class="es-shape es-button es-button--primary" type="button"></button>
+        </form>
+      </div>
+    </dialog>
 
     <dialog id="download-dialog" class="download-dialog" aria-labelledby="download-title">
       <div class="es-shape es-card download-sheet">
