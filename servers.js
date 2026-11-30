@@ -11,6 +11,10 @@ const myServers = document.getElementById('my-servers');
 const reviewServers = document.getElementById('review-servers');
 const myList = document.getElementById('my-server-list');
 const reviewList = document.getElementById('review-list');
+const reportSection = document.getElementById('review-reports');
+const reportPanel = document.getElementById('reports-panel');
+const reportList = document.getElementById('reports-list');
+const moreReports = document.getElementById('reports-more');
 const serverList = document.getElementById('server-list');
 const serverSummary = document.getElementById('server-summary');
 const refresh = document.getElementById('refresh-servers');
@@ -19,6 +23,7 @@ const fields = ['type', 'host', 'port', 'name', 'description', 'qq'];
 let editing = null;
 let hostVersion = 0;
 let keyVersion = 0;
+let nextReport = null;
 
 async function api(path, method = 'GET', data) {
   const response = await fetch(`/api/site/${path}`, {
@@ -200,6 +205,39 @@ function reviewCard(record) {
   card.append(actions);
   return card;
 }
+function reportCard(record) {
+  const card = element('article', 'es-shape es-card es-card--small record-card');
+  card.append(element('time', 'record-type', dateFormat.format(new Date(record.created_at * 1000))),
+    element('p', 'record-address', text('reportIds', { reporter: record.reporter_uid, target: record.target_uid })),
+    element('p', 'record-type', text('reportLocation', { server: record.server_id, map: record.map })),
+    element('p', 'record-detail', record.reason));
+  return card;
+}
+
+async function loadReports(before = null) {
+  const version = hostVersion;
+  moreReports.disabled = true;
+  try {
+    const page = await api('review/reports' + (before == null ? '' : `?before=${before}`));
+    if (version !== hostVersion || reportSection.hidden) return;
+    nextReport = page.next;
+    if (before == null) setList(reportList, page.reports, reportCard, 'noReports');
+    else reportList.append(...page.reports.map(reportCard));
+    moreReports.hidden = nextReport == null;
+  } catch (error) {
+    if (version === hostVersion) message(errorMessage(error));
+  } finally {
+    moreReports.disabled = false;
+  }
+}
+
+reportPanel.addEventListener('toggle', () => {
+  if (reportPanel.open && !reportSection.hidden) void loadReports();
+});
+moreReports.addEventListener('click', () => {
+  if (nextReport != null) void loadReports(nextReport);
+});
+
 
 export async function openHost() {
   const version = ++hostVersion;
@@ -212,6 +250,14 @@ export async function openHost() {
     logout.hidden = !user;
     form.hidden = !user;
     myServers.hidden = !user;
+    reportSection.hidden = !user?.canReview;
+    if (user?.canReview && reportPanel.open) void loadReports();
+    if (!user?.canReview) {
+      reportPanel.open = false;
+      reportList.replaceChildren();
+      moreReports.hidden = true;
+      nextReport = null;
+    }
     reviewServers.hidden = !user?.canReview;
     accountStatus.textContent = user ? text('account', { login: user.login }) :
       text(loginAvailable ? 'loginRequired' : 'errors.oauth_unavailable');
