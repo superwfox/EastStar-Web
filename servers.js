@@ -208,7 +208,10 @@ function reviewCard(record) {
 function reportCard(record) {
   const card = element('article', 'es-shape es-card es-card--small record-card');
   card.append(element('time', 'record-type', dateFormat.format(new Date(record.created_at * 1000))),
-    element('p', 'record-address', text('reportIds', { reporter: record.reporter_uid, target: record.target_uid })),
+    element('p', 'record-address', text('reportNames', {
+      reporter: record.reporter_name || text('unknownPlayer'),
+      target: record.target_name || text('unknownPlayer')
+    })),
     element('p', 'record-type', text('reportLocation', { server: record.server_id, map: record.map })),
     element('p', 'record-detail', record.reason));
   return card;
