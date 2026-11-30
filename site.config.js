@@ -119,6 +119,13 @@ const messages = {
     matchDataOn: '对局数据上传开启',
     matchDataOff: '对局数据上传关闭',
     lastRegistration: '最近登记 {date}',
+    lastReachabilityCheck: '最近外网探测 {date}',
+    reachability: {
+      reachable: '外网游戏端口已确认可达',
+      no_response: '未收到专用服的探测回执',
+      stale: '外网探测结果已过期',
+      unknown: '暂无外网探测结果'
+    },
     qqLabel: 'QQ 群 {value}',
     mapLabel: '地图 {value}',
     applicants: '申请人 @{login}',

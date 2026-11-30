@@ -19,6 +19,8 @@ const fields = ['type', 'host', 'port', 'name', 'description', 'qq'];
 let editing = null;
 let hostVersion = 0;
 let keyVersion = 0;
+let serverRefreshTimer;
+let serverListOpen = false;
 
 export async function api(path, method = 'GET', data, cache = 'no-store') {
   const response = await fetch(`/api/site/${path}`, {
@@ -82,6 +84,13 @@ function recordCard(record, isPublic) {
   if (isPublic) {
     card.append(element('p', 'record-detail', text(record.runtime)),
       element('p', 'record-type', text(record.matchData ? 'matchDataOn' : 'matchDataOff')));
+    if (record.runtime === 'registered' && record.reachability) {
+      card.append(element('p', 'record-detail', text(`reachability.${record.reachability}`)));
+      if (record.lastProbedAt != null) {
+        const date = dateFormat.format(record.lastProbedAt * 1000);
+        card.append(element('p', 'record-type', text('lastReachabilityCheck', { date })));
+      }
+    }
     if (record.map) card.append(element('p', 'record-type', text('mapLabel', { value: record.map })));
     if (record.lastRegisteredAt) {
       const date = dateFormat.format(record.lastRegisteredAt * 1000);
@@ -247,6 +256,8 @@ export async function openHost() {
 }
 
 export async function openPublicServers() {
+  serverListOpen = true;
+  clearTimeout(serverRefreshTimer);
   if (refresh.disabled) return;
   refresh.disabled = true;
   serverSummary.textContent = text('loading');
@@ -258,7 +269,18 @@ export async function openPublicServers() {
     serverSummary.textContent = errorMessage(error);
   } finally {
     refresh.disabled = false;
+    if (serverListOpen) {
+      // Leave time for the PC to claim the scheduled task and the game server to reply.
+      const lastPublishedWindow = Date.now() - 120000;
+      const interval = new Date(lastPublishedWindow).getUTCHours() < 17 ? 300000 : 1800000;
+      serverRefreshTimer = setTimeout(openPublicServers, interval - lastPublishedWindow % interval);
+    }
   }
+}
+
+export function closePublicServers() {
+  serverListOpen = false;
+  clearTimeout(serverRefreshTimer);
 }
 
 form.addEventListener('input', (event) => {

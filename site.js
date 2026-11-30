@@ -1,5 +1,5 @@
 import { site, copy, text } from './site.config.js';
-import { openHost, openPublicServers, hideServerKeys } from './servers.js';
+import { closePublicServers, openHost, openPublicServers, hideServerKeys } from './servers.js';
 import { projectBanner, startHomeEffects } from './assets/home-effects.js';
 import { closeReports, openReports } from './assets/reports.js';
 
@@ -215,6 +215,7 @@ let pageAnimation;
 function showPage(next) {
   if (page === 'host') hideServerKeys();
   if (page === 'reports') closeReports();
+  if (page === 'servers') closePublicServers();
   stopSlide();
   page = next;
   document.body.dataset.page = page;
