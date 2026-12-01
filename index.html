@@ -30,31 +30,25 @@
 
     <main>
       <section class="home-page" data-page="home" aria-labelledby="hero-title">
-        <div class="hero" data-top-color="#17100b">
-          <div class="hero-scene" aria-hidden="true">
-            <div id="hero-bleed" class="hero-bleed"></div>
-            <div id="hero-media" class="hero-media"><img src="assets/home/game-menu.webp" alt="" fetchpriority="high"></div>
-            <div class="hero-shade"></div>
-          </div>
+        <div class="hero" data-top-color="var(--home-dark)">
           <div class="site-shell hero-content">
-            <div id="slide-copy" class="hero-copy">
-              <img class="hero-brandplate" src="assets/home/brandplate.webp" width="680" height="119" alt="" data-brand-image>
+            <div class="hero-copy">
               <div id="hero-caption" class="hero-caption">
-                <div class="hero-wipe-copy">
-                  <h1 id="hero-title"></h1>
-                  <p id="hero-detail" class="hero-detail"></p>
-                </div>
-                <div class="hero-sweep" aria-hidden="true"></div>
+                <h1 id="hero-title"></h1>
+                <p id="hero-detail" class="hero-detail"></p>
               </div>
               <div class="hero-actions">
                 <button class="es-shape es-button es-button--primary" type="button" data-download data-copy="download" aria-haspopup="dialog"></button>
                 <a class="es-shape es-button hero-secondary" href="#servers" data-page-link="servers" data-copy="servers"></a>
               </div>
             </div>
+            <div class="hero-medal" id="hero-medal" role="img" aria-label="圆形勋章">
+              <img class="hero-medal-still" src="assets/home/aurum-medal.webp" alt="">
+              <canvas aria-hidden="true"></canvas>
+            </div>
           </div>
         </div>
-        <div class="banner-join" data-top-color="#17100b" aria-hidden="true">
-          <div id="hero-projection" class="pixel-transition hero-transition"></div>
+        <div class="banner-join" data-top-color="var(--home-dark)" aria-hidden="true">
           <div id="install-top-projection" class="pixel-transition install-top-transition" data-direction="up"></div>
         </div>
 

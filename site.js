@@ -1,12 +1,12 @@
 import { site, copy, text } from './site.config.js';
 import { closePublicServers, openHost, openPublicServers, hideServerKeys } from './servers.js';
-import { projectBanner, startHomeEffects } from './assets/home-effects.js';
+import { startHomeEffects } from './assets/home-effects.js';
+import { startHeroMedal } from './assets/hero-medal.js';
 import { closeReports, openReports } from './assets/reports.js';
 import { createViewTransition } from './assets/view-transition.js';
 
 for (const element of document.querySelectorAll('[data-copy]')) element.textContent = text(element.dataset.copy);
 for (const element of document.querySelectorAll('[data-brand]')) element.textContent = site.brand.name;
-for (const image of document.querySelectorAll('[data-brand-image]')) image.alt = site.brand.name;
 for (const link of document.querySelectorAll('[data-link]')) link.href = site.links[link.dataset.link];
 document.documentElement.lang = site.locale;
 
@@ -28,172 +28,43 @@ for (const button of document.querySelectorAll('[data-download]')) {
 closeDownload.addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
 
-const mediaFrame = document.getElementById('hero-media');
-const bleed = document.getElementById('hero-bleed');
 const caption = document.getElementById('hero-caption');
-const heroProjection = document.getElementById('hero-projection');
 const title = document.getElementById('hero-title');
 const detail = document.getElementById('hero-detail');
-const hero = caption.closest('.hero');
-const minimumSlideTime = 3000;
-const wipeAngle = 18;
-const minWipeWeight = .22;
-const maxWipeWeight = 1.55;
-const hiddenTravelTime = 80;
-const revealTime = 490;
-const eraseTime = 710;
-
-new ResizeObserver(([entry]) => {
-  if (entry.contentRect.height > 0) {
-    mediaFrame.closest('.home-page').style.setProperty('--hero-media-height', `${entry.contentRect.height}px`);
-  }
-}).observe(mediaFrame);
-
+const slideDuration = 3000;
 let page = '';
 let slideIndex = 0;
-let animations = [];
-let slideLoad;
-
-function clearSlideAnimations() {
-  for (const animation of animations) animation.cancel();
-  animations = [];
-  mediaFrame.querySelector('video')?.pause();
-}
+let slideAnimation;
 
 function stopSlide() {
-  slideLoad?.abort();
-  clearSlideAnimations();
+  slideAnimation?.cancel();
+  slideAnimation = undefined;
 }
 
-// The mask and slash share an 18° edge anchored at the caption midpoint.
-function measureWipe() {
-  const bounds = hero.getBoundingClientRect();
-  const copy = caption.getBoundingClientRect();
-  if (!bounds.width || !copy.height) return;
-  const lean = copy.height * Math.tan(wipeAngle * Math.PI / 180) / 2;
-  const start = copy.left - bounds.left;
-  caption.style.setProperty('--wipe-lean', `${lean}px`);
-  caption.style.setProperty('--wipe-left', `${-start - lean - 1}px`);
-}
-caption.style.setProperty('--wipe-angle', `${-wipeAngle}deg`);
-const wipeObserver = new ResizeObserver(measureWipe);
-wipeObserver.observe(caption);
-wipeObserver.observe(hero);
-
-function loadVideo(video, signal) {
-  return new Promise((resolve) => {
-    const listeners = new AbortController();
-    const timeout = setTimeout(() => finish(0), 8000);
-    function finish(duration) {
-      clearTimeout(timeout);
-      listeners.abort();
-      resolve(duration);
-    }
-    const options = { once: true, signal: listeners.signal };
-    video.addEventListener('loadedmetadata', () => finish(video.duration * 1000), options);
-    video.addEventListener('error', () => finish(0), options);
-    signal.addEventListener('abort', () => finish(0), options);
-    video.load();
-  });
-}
-
-async function prepareSlideMedia(media, signal) {
-  if (!media?.src) return { node: null, duration: 0 };
-  if (media.type === 'image') {
-    const image = new Image();
-    image.alt = '';
-    image.src = media.src;
-    try {
-      await image.decode();
-      return { node: image, duration: 0, backdrop: image.src };
-    } catch {
-      return { node: null, duration: 0 };
-    }
-  }
-  if (media.type !== 'video') return { node: null, duration: 0 };
-
-  const video = document.createElement('video');
-  video.muted = true;
-  video.playsInline = true;
-  video.preload = 'metadata';
-  video.poster = media.poster ?? '';
-  video.src = media.src;
-  const length = await loadVideo(video, signal);
-  if (Number.isFinite(length) && length > 0) return { node: video, duration: length, backdrop: video.poster };
-  return prepareSlideMedia({ type: 'image', src: media.poster }, signal);
-}
-
-function animateSlide(duration, signal, mediaNode) {
-  measureWipe();
-  const frames = [];
-  const sweeps = [
-    { start: 0, length: hiddenTravelTime, toRight: true, visible: false },
-    { start: hiddenTravelTime, length: revealTime, toRight: false, visible: true },
-    { start: duration - eraseTime - hiddenTravelTime, length: eraseTime, toRight: true, visible: true },
-    { start: duration - hiddenTravelTime, length: hiddenTravelTime, toRight: false, visible: false }
-  ];
-  for (const { start, length, toRight, visible } of sweeps) {
-    for (let step = 0; step <= 32; step++) {
-      const time = step / 32;
-      const angle = 2 * Math.PI * time;
-      const position = time - Math.sin(angle) / (2 * Math.PI);
-      const progress = toRight ? position : 1 - position;
-      const speed = visible ? (1 - Math.cos(angle)) / 2 * revealTime / length : 0;
-      frames.push({
-        offset: (start + time * length) / duration,
-        '--wipe-progress': progress,
-        '--wipe-text-progress': visible ? progress : 1,
-        '--wipe-weight': maxWipeWeight - (maxWipeWeight - minWipeWeight) * speed ** 1.6,
-        '--wipe-height': 1 + speed * .065,
-        '--wipe-opacity': visible ? Math.min(1, (1 - progress) * 10) : 0
-      });
-    }
-  }
-
-  const revealEase = 'cubic-bezier(.15,.82,.29,1)';
-  const wipe = caption.animate(frames, { duration, fill: 'both' });
-  animations = [wipe];
-  if (mediaNode) animations.push(mediaNode.animate([
-    { opacity: .68, transform: 'scaleY(1.018)' },
-    { opacity: 1, transform: 'scaleY(1)' }
-  ], { duration: 370, easing: revealEase }));
-  wipe.finished.then(() => {
-    if (!signal.aborted) selectSlide((slideIndex + 1) % site.slides.length, true);
-  }).catch(() => {});
-}
-
-async function selectSlide(index, holdWipe = false) {
-  if (holdWipe) slideLoad?.abort();
-  else stopSlide();
-  slideLoad = new AbortController();
-  const { signal } = slideLoad;
-  const { id, media } = site.slides[index];
-  const { node, duration, backdrop } = await prepareSlideMedia(media, signal);
-  if (signal.aborted) return;
-  clearSlideAnimations();
-
+function selectSlide(index) {
+  stopSlide();
   slideIndex = index;
-  title.replaceChildren(...copy.slides[id].lines.map((line) => {
+  const slide = copy.slides[site.slides[index]];
+  const lines = slide.lines.map(line => text(line));
+  title.style.setProperty('--hero-longest-line', Math.max(...lines.map(line => [...line].length)));
+  title.replaceChildren(...lines.map((line) => {
     const span = document.createElement('span');
     span.textContent = line;
     return span;
   }));
-  detail.textContent = copy.slides[id].text;
-  if (node) {
-    const ratio = (node.naturalWidth ?? node.videoWidth) / (node.naturalHeight ?? node.videoHeight);
-    node.style.setProperty('--banner-ratio', ratio);
-    bleed.style.setProperty('--banner-ratio', ratio);
-  }
-  mediaFrame.replaceChildren(...(node ? [node] : []));
-  bleed.style.backgroundImage = backdrop ? `url(${JSON.stringify(backdrop)})` : '';
-  projectBanner(heroProjection, node, motion);
+  detail.textContent = slide.text ?? '';
 
-  if (!motion.matches && page === 'home' && !document.hidden) {
-    if (node instanceof HTMLVideoElement) node.play().catch(() => {});
-    const next = site.slides[(index + 1) % site.slides.length]?.media;
-    if (next?.type === 'image') new Image().src = next.src;
-    animateSlide(Math.max(duration, minimumSlideTime), signal, node);
-  }
+  if (motion.matches || document.hidden || page !== 'home') return;
+  const animation = caption.animate([
+    { opacity: 0, easing: 'ease-out' },
+    { opacity: 1, offset: .14, easing: 'linear' },
+    { opacity: 1, offset: .91, easing: 'ease-in' },
+    { opacity: 0 }
+  ], { duration: slideDuration, fill: 'both' });
+  slideAnimation = animation;
+  animation.finished.then(() => {
+    if (slideAnimation === animation) selectSlide((index + 1) % site.slides.length);
+  }, () => {});
 }
 
 motion.addEventListener('change', () => {
@@ -251,7 +122,10 @@ function showPage(next) {
   document.title = page === 'home' ? site.brand.name : `${text(page)} · ${site.brand.name}`;
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   updateTopColor();
-  if (page === 'home') selectSlide(slideIndex);
+  if (page === 'home') {
+    selectSlide(slideIndex);
+    startHeroMedal(motion);
+  }
   if (page === 'host') openHost();
   if (page === 'servers') openPublicServers();
   if (page === 'reports') openReports();

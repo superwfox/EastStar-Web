@@ -1,20 +1,15 @@
 export const site = {
   locale: 'zh-CN',
-  brand: { name: 'EastStar', short: 'ES' },
+  brand: { name: 'EastStar', short: '伊斯特' },
   links: {
     releases: 'https://github.com/superwfox/EastStar/releases/latest',
     qq: 'https://qm.qq.com/q/bg0fiK1Yl2',
     community: 'https://qm.qq.com/q/mOMamvWjhS',
     docs: 'https://eaststar-document.pages.dev/'
   },
-  slides: [
-    ['compatibility', 'game-menu'], ['dedicated', 'legion'], ['ecosystem', 'northstar'], ['pilot', 'ronin'],
-    ['compatibility', 'ion'], ['dedicated', 'scorch'], ['ecosystem', 'tone'], ['pilot', 'monarch']
-  ].map(([id, scene]) => ({ id, media: { type: 'image', src: `./assets/home/${scene}.webp` } }))
+  slides: ['compatibility', 'dedicated', 'ecosystem', 'pilot', 'respected', 'daybreak']
 };
 
-// media: { type: 'image', src: './assets/…' }
-// media: { type: 'video', src: './assets/…', poster: './assets/…' }
 const messages = {
   'zh-CN': {
     home: '主页',
@@ -29,11 +24,15 @@ const messages = {
     communityTitle: '加入我们',
     communityLead: '扫码加入 QQ 交流群，找队友，交流开服和模组经验。',
     communityLink: '在 QQ 中打开',
+    heroMedal: '{brand} 圆形勋章',
+    rotateMedal: '{brand} 圆形勋章，可拖动或使用方向键旋转',
     slides: {
-      compatibility: { lines: ['同时兼容官服', '和一萨特'], text: '从同一个主菜单进入官方多人游戏、边境防御和社区服务器。' },
+      compatibility: { lines: ['同时兼容官服', '和{short}'], text: '从同一个主菜单进入官方多人游戏、边境防御和社区服务器。' },
       dedicated: { lines: ['更强大的', '服务端'], text: '在公网设备或自己的高性能 PC 上运行专用服务器。' },
       ecosystem: { lines: ['北极星原生', '生态支持'], text: '基于 Northstar，延续社区的模组与专用服生态。' },
-      pilot: { lines: ['成为瞩目的', '铁驭'], text: '在社区服务器里集结战友，开启下一场对局。' }
+      pilot: { lines: ['成为瞩目的', '铁驭'], text: '在社区服务器里集结战友，开启下一场对局。' },
+      respected: { lines: ['成为德高望重的', '选手'] },
+      daybreak: { lines: ['看山川河海奔流不息，', '望东天破晓势如破竹。'] }
     },
     hostLead: '在 {short}，你可以用云服务器或自己的高性能 PC 开服。准备好可访问的公网入口，即可提交申请。',
     preparation: '准备公网连接',
