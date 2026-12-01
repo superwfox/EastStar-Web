@@ -2,7 +2,6 @@
 [hidden] { display: none !important; }
 
 body {
-  min-inline-size: 940px;
   margin: 0;
   background: var(--es-cream);
   color: var(--es-ink);
@@ -738,3 +737,98 @@ body[data-page="home"] .site-footer { margin-block-start: 0; }
 .download-option span { font-size: .875rem; }
 .download-option:hover { --es-edge: var(--es-ink); --es-surface: var(--es-gold-hover); }
 .download-option:focus-visible { outline: 2px solid var(--es-ink); outline-offset: 3px; }
+
+@media (max-width: 939px) {
+  html { background-color: var(--site-top-color, #17100b); }
+
+  body::before {
+    position: fixed;
+    z-index: 10;
+    inset: 0 0 auto;
+    block-size: env(safe-area-inset-top, 0px);
+    background-color: var(--site-top-color, #17100b);
+    content: '';
+    pointer-events: none;
+  }
+
+  .site-shell {
+    width: auto;
+    margin-inline: max(16px, env(safe-area-inset-left)) max(16px, env(safe-area-inset-right));
+  }
+
+  .site-header { padding-block: calc(12px + env(safe-area-inset-top)) 10px; }
+
+  body[data-page="home"] .site-header {
+    inset-inline: 0;
+    padding-block-start: calc(12px + env(safe-area-inset-top));
+    transform: none;
+  }
+
+  .es-navbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    gap: 2px;
+    padding: 8px 13px;
+  }
+
+  .es-nav-brand { gap: 6px; font-size: 1.15rem; }
+  .es-nav-brand img { inline-size: 29px; block-size: 29px; }
+  .site-nav-links { flex-wrap: wrap; gap: 1px 3px; }
+  .es-ui .site-nav-links .es-nav-link { min-block-size: 34px; padding: 5px 7px; font-size: .8125rem; }
+
+  .home-page {
+    --projection-height: clamp(36px, 12vw, 82px);
+    --hero-gutter: 0px;
+    --hero-edge-mask: none;
+    --hero-side-shade: linear-gradient(90deg, #17100bc2, #17100b45 83%);
+  }
+
+  .hero {
+    min-block-size: 100svh;
+    align-items: end;
+    padding-block: calc(142px + env(safe-area-inset-top)) max(54px, env(safe-area-inset-bottom));
+  }
+
+  .hero-media, .hero-bleed { inset: 0; }
+  .hero-media > :is(img, video) { width: 100%; object-fit: cover; object-position: 68% center; }
+  .hero-bleed { background-position: 68% center; background-size: cover; }
+  .hero-shade { background: var(--hero-side-shade), linear-gradient(0deg, #17100bf2, #17100b00 77%); }
+  .hero-copy { padding-inline-start: 0; }
+  .hero-caption { --hero-title-size: clamp(2.2rem, 9vw, 3.6rem); }
+  .hero-brandplate { width: clamp(155px, 43vw, 220px); margin-block-end: 16px; }
+  .hero-detail { margin-block-start: 9px; font-size: 1rem; }
+  .hero-actions, .home-actions { gap: 8px; margin-block-start: 17px; }
+  .es-ui :is(.hero-actions, .home-actions) .es-button { min-block-size: 44px; padding-inline: 17px; }
+  .banner-join { row-gap: 0; }
+
+  .install-scene { min-block-size: clamp(460px, 74svh, 640px); }
+  .install-content { z-index: 3; align-items: end; padding-block: 34px; }
+  .install-foreground { right: 0; bottom: 22%; width: min(84%, 480px); height: 72%; }
+  .install-card, .community-card {
+    --es-slant: 16px;
+    --es-notch: 30px;
+    --es-depth: 7px;
+    --es-card-padding: 22px;
+  }
+  .install-card { width: min(360px, 100%); }
+  .home-page h2 { font-size: clamp(1.65rem, 6vw, 2.4rem); }
+  .install-card > p, .community-copy > p { margin-block-start: 8px; font-size: .9375rem; }
+  .community { padding-block: 38px 88px; }
+  .community-card { grid-template-columns: minmax(0, 1fr) auto; gap: 12px; padding: 20px 23px; }
+  .community-code { width: clamp(70px, 25vw, 114px); }
+  .community-copy > .es-button { margin-block-start: 12px; padding-inline: 12px; }
+  .site-footer { flex-wrap: wrap; padding-block-end: max(28px, env(safe-area-inset-bottom)); }
+
+  .es-page-heading, .account-bar, .record-key, .form-actions { flex-wrap: wrap; }
+  .es-switch { max-inline-size: 100%; padding-inline: 7px; }
+  .es-switch__segment { min-inline-size: 0; padding-inline: 8px; }
+  .public-servers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
+  .download-dialog { width: min(640px, calc(100% - 32px)); }
+}
+
+@media (max-width: 560px) {
+  .site-nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .page-heading h1 { font-size: clamp(2rem, 9vw, 3rem); }
+  .preparation-options, .fields, .download-options, .report-entries { grid-template-columns: minmax(0, 1fr); }
+}

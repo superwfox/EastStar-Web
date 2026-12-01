@@ -210,7 +210,34 @@ document.addEventListener('visibilitychange', () => {
 const main = document.querySelector('main');
 const sections = [...main.querySelectorAll(':scope > [data-page]')];
 const pageOrder = sections.map(section => section.dataset.page);
+const topColor = document.querySelector('meta[name="theme-color"]');
+const topColorSections = [...document.querySelectorAll('[data-top-color]')];
+const mobileLayout = matchMedia(topColor.media);
 let pageAnimation;
+let topColorObserver;
+
+function updateTopColor() {
+  if (!mobileLayout.matches) return;
+  const section = page === 'home' ? topColorSections.find(element => {
+    const { top, bottom } = element.getBoundingClientRect();
+    return top <= 1 && bottom > 1;
+  }) : null;
+  const color = section?.dataset.topColor ?? '#fef3e2';
+  if (topColor.content === color && document.documentElement.style.getPropertyValue('--site-top-color') === color) return;
+  topColor.content = color;
+  document.documentElement.style.setProperty('--site-top-color', color);
+}
+
+function observeTopColor() {
+  topColorObserver?.disconnect();
+  if (!mobileLayout.matches) return;
+  // Watch the top two pixels so the theme follows the section passing under the status bar.
+  topColorObserver = new IntersectionObserver(updateTopColor, {
+    rootMargin: `0px 0px -${Math.max(0, innerHeight - 2)}px 0px`
+  });
+  for (const section of topColorSections) topColorObserver.observe(section);
+  updateTopColor();
+}
 
 function showPage(next) {
   if (page === 'host') hideServerKeys();
@@ -226,6 +253,7 @@ function showPage(next) {
   }
   document.title = page === 'home' ? site.brand.name : `${text(page)} · ${site.brand.name}`;
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  updateTopColor();
   if (page === 'home') selectSlide(slideIndex);
   if (page === 'host') openHost();
   if (page === 'servers') openPublicServers();
@@ -285,4 +313,6 @@ async function switchPage() {
 
 startHomeEffects(motion);
 addEventListener('hashchange', switchPage);
+addEventListener('resize', observeTopColor);
 switchPage();
+observeTopColor();

@@ -126,7 +126,7 @@ const messages = {
     lastReachabilityCheck: '最近外网探测 {date}',
     reachability: {
       reachable: '外网游戏端口已确认可达',
-      no_response: '未收到专用服的探测回执',
+      no_response: '最近一轮未收到有效探测回执',
       stale: '外网探测结果已过期',
       unknown: '暂无外网探测结果'
     },
