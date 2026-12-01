@@ -416,6 +416,8 @@ body[data-page="home"] .es-navbar {
   pointer-events: none;
 }
 
+body > footer { background: var(--es-cream); }
+
 .site-footer {
   display: flex;
   align-items: baseline;
@@ -739,17 +741,7 @@ body[data-page="home"] .site-footer { margin-block-start: 0; }
 .download-option:focus-visible { outline: 2px solid var(--es-ink); outline-offset: 3px; }
 
 @media (max-width: 939px) {
-  html { background-color: var(--site-top-color, #17100b); }
-
-  body::before {
-    position: fixed;
-    z-index: 10;
-    inset: 0 0 auto;
-    block-size: env(safe-area-inset-top, 0px);
-    background-color: var(--site-top-color, #17100b);
-    content: '';
-    pointer-events: none;
-  }
+  body[data-page="home"] { background-color: var(--site-top-color, #17100b); }
 
   .site-shell {
     width: auto;
@@ -821,6 +813,14 @@ body[data-page="home"] .site-footer { margin-block-start: 0; }
   .site-footer { flex-wrap: wrap; padding-block-end: max(28px, env(safe-area-inset-bottom)); }
 
   .es-page-heading, .account-bar, .record-key, .form-actions { flex-wrap: wrap; }
+  .preparation, .application-card {
+    --es-slant: 18px;
+    --es-notch: 32px;
+    --es-depth: 8px;
+    --es-card-padding: 18px;
+  }
+  .preparation { grid-template-columns: minmax(0, 1fr); gap: 14px; min-block-size: 0; }
+  .preparation-options > .es-card { --es-card-padding: 12px; min-block-size: 0; }
   .es-switch { max-inline-size: 100%; padding-inline: 7px; }
   .es-switch__segment { min-inline-size: 0; padding-inline: 8px; }
   .public-servers { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
@@ -830,5 +830,5 @@ body[data-page="home"] .site-footer { margin-block-start: 0; }
 @media (max-width: 560px) {
   .site-nav-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
   .page-heading h1 { font-size: clamp(2rem, 9vw, 3rem); }
-  .preparation-options, .fields, .download-options, .report-entries { grid-template-columns: minmax(0, 1fr); }
+  .preparation-options, .server-types, .fields, .download-options, .report-entries { grid-template-columns: minmax(0, 1fr); }
 }

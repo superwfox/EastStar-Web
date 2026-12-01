@@ -210,22 +210,18 @@ document.addEventListener('visibilitychange', () => {
 const main = document.querySelector('main');
 const sections = [...main.querySelectorAll(':scope > [data-page]')];
 const pageOrder = sections.map(section => section.dataset.page);
-const topColor = document.querySelector('meta[name="theme-color"]');
 const topColorSections = [...document.querySelectorAll('[data-top-color]')];
-const mobileLayout = matchMedia(topColor.media);
+const mobileLayout = matchMedia('(max-width: 939px)');
 let pageAnimation;
 let topColorObserver;
 
 function updateTopColor() {
-  if (!mobileLayout.matches) return;
-  const section = page === 'home' ? topColorSections.find(element => {
+  if (page !== 'home' || !mobileLayout.matches) return;
+  const section = topColorSections.find(element => {
     const { top, bottom } = element.getBoundingClientRect();
     return top <= 1 && bottom > 1;
-  }) : null;
-  const color = section?.dataset.topColor ?? '#fef3e2';
-  if (topColor.content === color && document.documentElement.style.getPropertyValue('--site-top-color') === color) return;
-  topColor.content = color;
-  document.documentElement.style.setProperty('--site-top-color', color);
+  });
+  document.body.style.setProperty('--site-top-color', section?.dataset.topColor ?? 'var(--es-cream)');
 }
 
 function observeTopColor() {
