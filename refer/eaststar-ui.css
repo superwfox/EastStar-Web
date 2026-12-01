@@ -9,7 +9,7 @@
   --es-control-line: color-mix(in srgb, var(--es-ink) 55%, var(--es-cream));
   --es-gold-hover: color-mix(in srgb, var(--es-gold), var(--es-orange) 16%);
   --es-gold-active: color-mix(in srgb, var(--es-gold), var(--es-orange) 32%);
-  --es-font: system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  --es-font: "DingTalk JinBuTi", system-ui, "Microsoft YaHei UI", "PingFang SC", sans-serif;
   --es-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
 }
 
@@ -194,6 +194,73 @@
 .es-ui :is(.es-button, .es-nav-brand, .es-nav-link, .es-guide-dismiss):focus-visible {
   outline: 2px solid var(--es-focus, var(--es-ink));
   outline-offset: 2px;
+}
+
+.es-page-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.es-page-heading__copy { min-inline-size: 0; }
+
+.es-switch {
+  --es-slant: 7px;
+  --es-notch: 15px;
+  --es-depth: 4px;
+  --es-surface: color-mix(in srgb, var(--es-ink) 8%, var(--es-cream));
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  flex: none;
+  gap: 4px;
+  min-inline-size: 0;
+  margin: 0;
+  padding: 4px 10px;
+  border: 0;
+}
+
+.es-switch__option { position: relative; }
+
+.es-switch__option input {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.es-switch__segment {
+  --es-slant: 6px;
+  --es-notch: 12px;
+  --es-depth: 4px;
+  --es-border-width: 0px;
+  --es-edge: transparent;
+  --es-surface: transparent;
+  display: grid;
+  place-items: center;
+  min-inline-size: 44px;
+  min-block-size: 36px;
+  padding: 6px 14px;
+  color: var(--es-ink);
+  font: 650 14px/1.4 var(--es-font);
+  white-space: nowrap;
+}
+
+.es-switch__option:hover .es-switch__segment {
+  --es-surface: color-mix(in srgb, var(--es-gold) 26%, var(--es-cream));
+}
+
+.es-switch__option input:checked + .es-switch__segment { --es-surface: var(--es-gold); }
+.es-switch__option input:active + .es-switch__segment { --es-surface: var(--es-gold-hover); }
+
+.es-switch__option input:focus-visible + .es-switch__segment {
+  outline: 2px solid var(--es-focus, var(--es-ink));
+  outline-offset: 1px;
 }
 
 .es-field {

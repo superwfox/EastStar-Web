@@ -24,7 +24,6 @@ let hostVersion = 0;
 let keyVersion = 0;
 let serverRefreshTimer;
 let serverListOpen = false;
-let serverFilter = 'online';
 let publicServers = null;
 let canViewAddresses = false;
 let serverNameMaxBytes = null;
@@ -107,19 +106,26 @@ function publicServerCard(record) {
   if (record.description) card.append(element('p', 'record-detail', record.description));
 
   const tags = element('div', 'server-tags');
-  const status = element('span', 'server-tag', text(isOnline(record) ? 'serverOnline' : 'serverOffline'));
-  status.dataset.online = String(isOnline(record));
+  const tagClass = 'es-shape es-button server-tag';
+  const online = isOnline(record);
+  const status = element('span', tagClass, text(online ? 'serverOnline' : 'serverOffline'));
+  status.dataset.active = online;
   status.title = record.reachability ? text(`reachability.${record.reachability}`) : '';
-  tags.append(status, element('span', 'server-tag', text(record.matchData ? 'matchDataOn' : 'matchDataOff')));
-  if (record.map) tags.append(element('span', 'server-tag', text('mapLabel', { value: record.map })));
+  const matchData = element('span', tagClass, text(record.matchData ? 'matchDataOn' : 'matchDataOff'));
+  matchData.dataset.active = Boolean(record.matchData);
+  tags.append(status, matchData);
+  if (record.map) {
+    const name = Object.hasOwn(copy.maps, record.map) ? copy.maps[record.map] : record.map;
+    tags.append(element('span', tagClass, text('mapLabel', { value: name })));
+  }
   if (record.qq?.startsWith('https://qm.qq.com/')) {
-    const group = element('a', 'server-tag', text('qqGroup'));
+    const group = element('a', tagClass, text('qqGroup'));
     group.href = record.qq;
     group.target = '_blank';
     group.rel = 'noopener noreferrer';
     tags.append(group);
   } else if (record.qq) {
-    tags.append(element('span', 'server-tag', text('qqLabel', { value: record.qq })));
+    tags.append(element('span', tagClass, text('qqLabel', { value: record.qq })));
   }
   card.append(tags);
 
@@ -338,6 +344,7 @@ export function closePublicServers() {
 
 function renderPublicServers() {
   if (!publicServers) return;
+  const serverFilter = serverFilters.querySelector('input:checked').value;
   const servers = publicServers.filter(record => {
     if (serverFilter === 'online') return isOnline(record);
     if (serverFilter === 'offline') return !isOnline(record);
@@ -347,15 +354,7 @@ function renderPublicServers() {
   setList(serverList, servers, publicServerCard, 'noServers');
 }
 
-serverFilters.addEventListener('click', event => {
-  const selected = event.target.closest('[data-server-filter]');
-  if (!selected) return;
-  serverFilter = selected.dataset.serverFilter;
-  for (const button of serverFilters.querySelectorAll('[data-server-filter]')) {
-    button.setAttribute('aria-pressed', String(button === selected));
-  }
-  renderPublicServers();
-});
+serverFilters.addEventListener('change', renderPublicServers);
 
 form.addEventListener('input', (event) => {
   event.target.removeAttribute('aria-invalid');

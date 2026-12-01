@@ -172,6 +172,41 @@
             </form>
           </div>
         </div>
+        <div class="switch-sample" id="switch">
+          <h3>Switch</h3>
+          <div class="es-shape es-card es-card--medium switch-stage">
+            <header class="es-page-heading">
+              <div class="es-page-heading__copy">
+                <h4>服务器状态</h4>
+                <p>查看通过认证的社区服务器。</p>
+              </div>
+              <fieldset class="es-shape es-switch" id="switch-preview" aria-label="服务器视图">
+                <label class="es-switch__option">
+                  <input type="radio" name="server-view" value="casual">
+                  <span class="es-shape es-switch__segment">娱乐服</span>
+                </label>
+                <label class="es-switch__option">
+                  <input type="radio" name="server-view" value="formal">
+                  <span class="es-shape es-switch__segment">正式服</span>
+                </label>
+                <label class="es-switch__option">
+                  <input type="radio" name="server-view" value="offline">
+                  <span class="es-shape es-switch__segment">离线</span>
+                </label>
+                <label class="es-switch__option">
+                  <input type="radio" name="server-view" value="online" checked>
+                  <span class="es-shape es-switch__segment">在线</span>
+                </label>
+              </fieldset>
+            </header>
+            <div class="switch-stage__list" id="switch-preview-list" aria-live="polite">
+              <div class="workspace-row" data-server-view="casual" hidden><span>周末练习场</span><span>娱乐服</span></div>
+              <div class="workspace-row" data-server-view="formal" hidden><span>EastStar 社区服务器</span><span>正式服</span></div>
+              <div class="workspace-row" data-server-view="offline" hidden><span>本地测试服务器</span><span>离线</span></div>
+              <div class="workspace-row" data-server-view="online"><span>EastStar 社区服务器</span><span>在线</span></div>
+            </div>
+          </div>
+        </div>
       </section>
 
       <section class="spec-section" id="guidance" aria-labelledby="guidance-title">
@@ -240,6 +275,7 @@
             </ul>
             <h3>接入样式</h3>
             <p>引入 <a href="eaststar-ui.css" download>eaststar-ui.css</a>，将组件放入 <code>.es-ui</code> 容器。形状来自 <code>.es-shape</code>，组件类负责内距、尺寸和状态。</p>
+            <p>页面级 Switch 放在 <code>.es-page-heading</code> 的右侧，使用同名的单选输入。选中段使用金黄色，其他分段共用轨道底色。</p>
             <pre><code>&lt;button class="es-shape es-button es-button--primary"&gt;
   保存服务器显示名称
 &lt;/button&gt;</code></pre>
@@ -262,6 +298,17 @@
 
       addEventListener('hashchange', syncNavigation);
       syncNavigation();
+
+      const switchPreview = document.getElementById('switch-preview');
+      const switchRows = document.querySelectorAll('#switch-preview-list [data-server-view]');
+
+      function syncSwitchPreview() {
+        const view = switchPreview.querySelector('input:checked').value;
+        for (const row of switchRows) row.hidden = row.dataset.serverView !== view;
+      }
+
+      switchPreview.addEventListener('change', syncSwitchPreview);
+      syncSwitchPreview();
 
       const form = document.getElementById('name-preview');
       const nameInput = document.getElementById('server-name');

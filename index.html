@@ -178,21 +178,33 @@
       </section>
 
       <section class="site-shell site-page" data-page="servers" aria-labelledby="servers-title" hidden>
-        <div class="page-heading">
-          <h1 id="servers-title" data-copy="servers"></h1>
-          <p data-copy="serverLead"></p>
-        </div>
+        <header class="page-heading es-page-heading">
+          <div class="es-page-heading__copy">
+            <h1 id="servers-title" data-copy="servers"></h1>
+            <p data-copy="serverLead"></p>
+          </div>
+          <fieldset id="server-filters" class="es-shape es-switch" aria-label="服务器筛选">
+            <label class="es-switch__option">
+              <input type="radio" name="server-view" value="casual" aria-controls="server-list">
+              <span class="es-shape es-switch__segment" data-copy="casual"></span>
+            </label>
+            <label class="es-switch__option">
+              <input type="radio" name="server-view" value="formal" aria-controls="server-list">
+              <span class="es-shape es-switch__segment" data-copy="formal"></span>
+            </label>
+            <label class="es-switch__option">
+              <input type="radio" name="server-view" value="offline" aria-controls="server-list">
+              <span class="es-shape es-switch__segment" data-copy="serverOffline"></span>
+            </label>
+            <label class="es-switch__option">
+              <input type="radio" name="server-view" value="online" aria-controls="server-list" checked>
+              <span class="es-shape es-switch__segment" data-copy="serverOnline"></span>
+            </label>
+          </fieldset>
+        </header>
         <div class="status-toolbar">
           <p id="server-summary" role="status" data-copy="loading"></p>
-          <div class="status-actions">
-            <button id="refresh-servers" class="es-shape es-button" type="button" data-copy="refresh"></button>
-            <div id="server-filters" class="server-filters" role="group" aria-label="服务器筛选">
-              <button class="es-shape es-button" type="button" data-server-filter="casual" data-copy="casual" aria-pressed="false" aria-controls="server-list"></button>
-              <button class="es-shape es-button" type="button" data-server-filter="formal" data-copy="formal" aria-pressed="false" aria-controls="server-list"></button>
-              <button class="es-shape es-button" type="button" data-server-filter="offline" data-copy="serverOffline" aria-pressed="false" aria-controls="server-list"></button>
-              <button class="es-shape es-button" type="button" data-server-filter="online" data-copy="serverOnline" aria-pressed="true" aria-controls="server-list"></button>
-            </div>
-          </div>
+          <button id="refresh-servers" class="es-shape es-button" type="button" data-copy="refresh"></button>
         </div>
         <div id="server-list" class="public-servers"></div>
       </section>

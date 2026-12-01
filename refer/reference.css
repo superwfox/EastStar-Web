@@ -32,9 +32,21 @@ main.shell {
   padding-block-end: 56px;
 }
 
-.reference :is(section, #edittext) {
+.reference :is(section, #edittext, #switch) {
   scroll-margin-block-start: 20px;
 }
+
+.switch-sample { margin-block-start: 24px; }
+.switch-stage { margin-block-start: 10px; }
+
+.reference .switch-stage h4 {
+  font-size: 28px;
+  line-height: 44px;
+}
+
+.reference .switch-stage .es-page-heading p { color: var(--es-muted); }
+.switch-stage__list { margin-block-start: 12px; }
+.switch-stage__list [hidden] { display: none; }
 
 .es-nav-brand {
   gap: 11px;
@@ -562,6 +574,8 @@ main.shell {
   font-weight: 700;
   text-underline-offset: 3px;
 }
+
+.usage p + p { margin-block-start: 8px; }
 
 .usage pre {
   margin-block: 10px 0;
