@@ -13,14 +13,21 @@ const myList = document.getElementById('my-server-list');
 const reviewList = document.getElementById('review-list');
 const serverList = document.getElementById('server-list');
 const serverSummary = document.getElementById('server-summary');
+const serverFilters = document.getElementById('server-filters');
+const nameCount = document.getElementById('server-name-count');
 const refresh = document.getElementById('refresh-servers');
 const dateFormat = new Intl.DateTimeFormat(site.locale, { dateStyle: 'medium', timeStyle: 'short' });
+const nameEncoder = new TextEncoder();
 const fields = ['type', 'host', 'port', 'name', 'description', 'qq'];
 let editing = null;
 let hostVersion = 0;
 let keyVersion = 0;
 let serverRefreshTimer;
 let serverListOpen = false;
+let serverFilter = 'online';
+let publicServers = null;
+let canViewAddresses = false;
+let serverNameMaxBytes = null;
 
 export async function api(path, method = 'GET', data, cache = 'no-store') {
   const response = await fetch(`/api/site/${path}`, {
@@ -62,8 +69,8 @@ function setList(target, entries, render, emptyLabel) {
   target.replaceChildren(...(entries.length ? entries.map(render) : [element('p', 'empty-state', text(emptyLabel))]));
 }
 
-function recordCard(record, isPublic) {
-  const card = element('article', `es-shape es-card ${isPublic ? 'es-card--medium' : 'es-card--small'} record-card`);
+function recordCard(record) {
+  const card = element('article', 'es-shape es-card es-card--small record-card');
   const heading = element('div', 'record-head');
   heading.append(element('h3', '', record.name || record.host));
   if (record.status) {
@@ -81,28 +88,65 @@ function recordCard(record, isPublic) {
     group.rel = 'noopener noreferrer';
     card.append(group);
   } else if (record.qq) card.append(element('p', 'record-detail', text('qqLabel', { value: record.qq })));
-  if (isPublic) {
-    card.append(element('p', 'record-detail', text(record.runtime)),
-      element('p', 'record-type', text(record.matchData ? 'matchDataOn' : 'matchDataOff')));
-    if (record.runtime === 'registered' && record.reachability) {
-      card.append(element('p', 'record-detail', text(`reachability.${record.reachability}`)));
-      if (record.lastProbedAt != null) {
-        const date = dateFormat.format(record.lastProbedAt * 1000);
-        card.append(element('p', 'record-type', text('lastReachabilityCheck', { date })));
-      }
-    }
-    if (record.map) card.append(element('p', 'record-type', text('mapLabel', { value: record.map })));
-    if (record.lastRegisteredAt) {
-      const date = dateFormat.format(record.lastRegisteredAt * 1000);
-      card.append(element('p', 'record-type', text('lastRegistration', { date })));
-    }
+  return card;
+}
+
+function isOnline(record) {
+  return record.online ?? (record.runtime === 'registered' && record.reachability !== 'no_response');
+}
+
+function publicServerCard(record) {
+  const card = element('article', 'es-shape es-card es-card--medium record-card');
+  const heading = element('div', 'record-head');
+  heading.append(element('h3', '', record.name));
+  if (record.type === 'casual' || record.type === 'formal') {
+    heading.append(element('span', 'record-type server-card-type', text(record.type)));
+  }
+  card.append(heading);
+  if (canViewAddresses && record.host && record.port) card.append(element('code', 'record-address', `${record.host}:${record.port}`));
+  if (record.description) card.append(element('p', 'record-detail', record.description));
+
+  const tags = element('div', 'server-tags');
+  const status = element('span', 'server-tag', text(isOnline(record) ? 'serverOnline' : 'serverOffline'));
+  status.dataset.online = String(isOnline(record));
+  status.title = record.reachability ? text(`reachability.${record.reachability}`) : '';
+  tags.append(status, element('span', 'server-tag', text(record.matchData ? 'matchDataOn' : 'matchDataOff')));
+  if (record.map) tags.append(element('span', 'server-tag', text('mapLabel', { value: record.map })));
+  if (record.qq?.startsWith('https://qm.qq.com/')) {
+    const group = element('a', 'server-tag', text('qqGroup'));
+    group.href = record.qq;
+    group.target = '_blank';
+    group.rel = 'noopener noreferrer';
+    tags.append(group);
+  } else if (record.qq) {
+    tags.append(element('span', 'server-tag', text('qqLabel', { value: record.qq })));
+  }
+  card.append(tags);
+
+  const timestamp = record.updatedAt ?? record.lastProbedAt ?? record.lastRegisteredAt;
+  if (timestamp) {
+    const date = new Date(timestamp * 1000);
+    const time = element('time', 'server-updated', dateFormat.format(date));
+    time.dateTime = date.toISOString();
+    card.append(time);
   }
   return card;
+}
+
+function updateNameCount() {
+  const name = form.elements.name.value.trim();
+  const count = nameEncoder.encode(name).byteLength;
+  nameCount.textContent = serverNameMaxBytes === null ? '' : text('nameBytes', { count, limit: serverNameMaxBytes });
+  const tooLong = serverNameMaxBytes !== null && count > serverNameMaxBytes;
+  const invalid = (form.elements.name.value !== '' && Array.from(name).length < 2) || /[\u0000-\u001f\u007f]/.test(name);
+  form.elements.name.setCustomValidity(tooLong ? text('nameTooLong', { limit: serverNameMaxBytes }) :
+    invalid ? text('errors.name') : '');
 }
 
 function resetForm() {
   editing = null;
   form.reset();
+  updateNameCount();
   document.getElementById('server-types').disabled = false;
   form.elements.host.disabled = false;
   form.elements.port.disabled = false;
@@ -116,6 +160,7 @@ function editApplication(record) {
   resetForm();
   editing = record;
   for (const field of fields) form.elements[field].value = record[field];
+  updateNameCount();
   const approved = record.status === 'approved';
   document.getElementById('server-types').disabled = approved;
   form.elements.host.disabled = approved;
@@ -186,7 +231,7 @@ async function mutate(control, path, body, resultText) {
 }
 
 function ownCard(record) {
-  const card = recordCard(record, false);
+  const card = recordCard(record);
   if (!['pending', 'approved'].includes(record.status)) return card;
   const actions = element('div', 'record-actions');
   actions.append(button('edit', '', () => editApplication(record)));
@@ -199,7 +244,7 @@ function ownCard(record) {
 }
 
 function reviewCard(record) {
-  const card = recordCard(record, false);
+  const card = recordCard(record);
   card.append(element('p', 'record-type', text('applicants', { login: record.login })));
   const actions = element('div', 'record-actions');
   const review = (control, status) => mutate(control, `review/${record.id}`, { status, revision: record.revision }, 'reviewed');
@@ -213,9 +258,11 @@ export async function openHost() {
   const version = ++hostVersion;
   let sessionLoaded = false;
   try {
-    const { user, loginAvailable } = await api('session');
+    const { user, loginAvailable, serverNameMaxBytes: maxBytes } = await api('session');
     if (version !== hostVersion) return;
     sessionLoaded = true;
+    serverNameMaxBytes = Number.isSafeInteger(maxBytes) && maxBytes > 0 ? maxBytes : null;
+    updateNameCount();
     login.hidden = Boolean(user) || !loginAvailable;
     logout.hidden = !user;
     form.hidden = !user;
@@ -262,9 +309,12 @@ export async function openPublicServers() {
   refresh.disabled = true;
   serverSummary.textContent = text('loading');
   try {
-    const { servers } = await api('servers');
-    serverSummary.textContent = text('certifiedCount', { count: servers.length });
-    setList(serverList, servers, (server) => recordCard(server, true), 'noServers');
+    const { servers, canViewAddresses: addresses } = await api('servers');
+    if (serverListOpen) {
+      publicServers = servers;
+      canViewAddresses = addresses === true;
+      renderPublicServers();
+    }
   } catch (error) {
     serverSummary.textContent = errorMessage(error);
   } finally {
@@ -281,10 +331,35 @@ export async function openPublicServers() {
 export function closePublicServers() {
   serverListOpen = false;
   clearTimeout(serverRefreshTimer);
+  publicServers = null;
+  canViewAddresses = false;
+  serverList.replaceChildren();
 }
+
+function renderPublicServers() {
+  if (!publicServers) return;
+  const servers = publicServers.filter(record => {
+    if (serverFilter === 'online') return isOnline(record);
+    if (serverFilter === 'offline') return !isOnline(record);
+    return record.type === serverFilter;
+  });
+  serverSummary.textContent = text('serverCount', { count: servers.length });
+  setList(serverList, servers, publicServerCard, 'noServers');
+}
+
+serverFilters.addEventListener('click', event => {
+  const selected = event.target.closest('[data-server-filter]');
+  if (!selected) return;
+  serverFilter = selected.dataset.serverFilter;
+  for (const button of serverFilters.querySelectorAll('[data-server-filter]')) {
+    button.setAttribute('aria-pressed', String(button === selected));
+  }
+  renderPublicServers();
+});
 
 form.addEventListener('input', (event) => {
   event.target.removeAttribute('aria-invalid');
+  if (event.target === form.elements.name) updateNameCount();
   message();
 });
 form.addEventListener('submit', async (event) => {

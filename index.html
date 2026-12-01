@@ -146,8 +146,8 @@
                 <span class="es-shape es-edit"><input name="port" placeholder="37015" type="number" inputmode="numeric" min="1" max="65535" required></span>
               </label>
               <label class="es-field">
-                <span class="es-field-label" data-copy="name"></span>
-                <span class="es-shape es-edit"><input name="name" minlength="2" maxlength="48" required></span>
+                <span class="es-field-label server-name-label"><span data-copy="name"></span><span id="server-name-count"></span></span>
+                <span class="es-shape es-edit"><input name="name" aria-describedby="server-name-count" required></span>
               </label>
               <label class="es-field">
                 <span class="es-field-label" data-copy="qq"></span>
@@ -184,7 +184,15 @@
         </div>
         <div class="status-toolbar">
           <p id="server-summary" role="status" data-copy="loading"></p>
-          <button id="refresh-servers" class="es-shape es-button" type="button" data-copy="refresh"></button>
+          <div class="status-actions">
+            <button id="refresh-servers" class="es-shape es-button" type="button" data-copy="refresh"></button>
+            <div id="server-filters" class="server-filters" role="group" aria-label="服务器筛选">
+              <button class="es-shape es-button" type="button" data-server-filter="casual" data-copy="casual" aria-pressed="false" aria-controls="server-list"></button>
+              <button class="es-shape es-button" type="button" data-server-filter="formal" data-copy="formal" aria-pressed="false" aria-controls="server-list"></button>
+              <button class="es-shape es-button" type="button" data-server-filter="offline" data-copy="serverOffline" aria-pressed="false" aria-controls="server-list"></button>
+              <button class="es-shape es-button" type="button" data-server-filter="online" data-copy="serverOnline" aria-pressed="true" aria-controls="server-list"></button>
+            </div>
+          </div>
         </div>
         <div id="server-list" class="public-servers"></div>
       </section>
