@@ -210,31 +210,39 @@
       </section>
 
       <section class="site-shell site-page" data-page="reports" aria-labelledby="reports-title" hidden>
-        <div class="page-heading reports-heading">
-          <div><h1 id="reports-title" data-copy="reports"></h1><p id="reports-status" role="status"></p></div>
+        <header class="page-heading es-page-heading reports-heading">
+          <div class="es-page-heading__copy"><h1 id="reports-title" data-copy="reports"></h1><p id="reports-status" role="status"></p></div>
           <div class="reports-toolbar">
             <button id="refresh-reports" class="es-shape es-button" type="button" data-copy="refreshReports" hidden></button>
-            <div id="reports-switch" class="reports-switch" role="group" hidden>
-              <button class="es-shape es-button" type="button" data-report-view="reported" data-copy="reportedPlayers" aria-pressed="true" aria-controls="reports-list"></button>
-              <button class="es-shape es-button" type="button" data-report-view="banned" data-copy="bannedPlayers" aria-pressed="false" aria-controls="reports-list"></button>
-            </div>
+            <fieldset id="reports-switch" class="es-shape es-switch" hidden>
+              <label class="es-switch__option">
+                <input type="radio" name="report-view" value="reported" aria-controls="reports-content" checked>
+                <span class="es-shape es-switch__segment" data-copy="reportedPlayers"></span>
+              </label>
+              <label class="es-switch__option">
+                <input type="radio" name="report-view" value="banned" aria-controls="reports-content">
+                <span class="es-shape es-switch__segment" data-copy="bannedPlayers"></span>
+              </label>
+            </fieldset>
           </div>
+        </header>
+        <div id="reports-content">
+          <div id="report-player-search" class="es-shape es-card es-card--small report-player-search" hidden>
+            <form id="report-player-search-form" class="report-player-search-form">
+              <label class="es-field">
+                <span class="es-field-label" data-copy="findRegisteredPlayer"></span>
+                <span class="es-shape es-edit">
+                  <input id="report-player-query" type="search" maxlength="80" required>
+                </span>
+              </label>
+              <button id="report-player-submit" class="es-shape es-button" type="submit" data-copy="searchPlayers"></button>
+            </form>
+            <p id="report-search-status" class="record-type" role="status" hidden></p>
+            <ul id="report-player-results" class="report-player-results" hidden></ul>
+          </div>
+          <div id="reports-list" class="reports-grid"></div>
+          <button id="reports-more" class="es-shape es-button" type="button" data-copy="moreReports" hidden></button>
         </div>
-        <div id="report-player-search" class="es-shape es-card es-card--small report-player-search" hidden>
-          <form id="report-player-search-form" class="report-player-search-form">
-            <label class="es-field">
-              <span class="es-field-label" data-copy="findRegisteredPlayer"></span>
-              <span class="es-shape es-edit">
-                <input id="report-player-query" type="search" maxlength="80" required>
-              </span>
-            </label>
-            <button id="report-player-submit" class="es-shape es-button" type="submit" data-copy="searchPlayers"></button>
-          </form>
-          <p id="report-search-status" class="record-type" role="status" hidden></p>
-          <ul id="report-player-results" class="report-player-results" hidden></ul>
-        </div>
-        <div id="reports-list" class="reports-grid"></div>
-        <button id="reports-more" class="es-shape es-button" type="button" data-copy="moreReports" hidden></button>
       </section>
     </main>
 

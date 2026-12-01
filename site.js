@@ -2,6 +2,7 @@ import { site, copy, text } from './site.config.js';
 import { closePublicServers, openHost, openPublicServers, hideServerKeys } from './servers.js';
 import { projectBanner, startHomeEffects } from './assets/home-effects.js';
 import { closeReports, openReports } from './assets/reports.js';
+import { createViewTransition } from './assets/view-transition.js';
 
 for (const element of document.querySelectorAll('[data-copy]')) element.textContent = text(element.dataset.copy);
 for (const element of document.querySelectorAll('[data-brand]')) element.textContent = site.brand.name;
@@ -196,23 +197,23 @@ async function selectSlide(index, holdWipe = false) {
 }
 
 motion.addEventListener('change', () => {
-  if (pageAnimation && motion.matches) switchPage();
+  if (pageTransition.active && motion.matches) switchPage();
   else if (page === 'home') selectSlide(slideIndex);
 });
 
 document.addEventListener('visibilitychange', () => {
-  if (pageAnimation && document.hidden) switchPage();
+  if (pageTransition.active && document.hidden) switchPage();
   else if (page !== 'home') return;
   else if (document.hidden) stopSlide();
   else selectSlide(slideIndex);
 });
 
 const main = document.querySelector('main');
+const pageTransition = createViewTransition(main);
 const sections = [...main.querySelectorAll(':scope > [data-page]')];
 const pageOrder = sections.map(section => section.dataset.page);
 const topColorSections = [...document.querySelectorAll('[data-top-color]')];
 const mobileLayout = matchMedia('(max-width: 939px)');
-let pageAnimation;
 let topColorObserver;
 
 function updateTopColor() {
@@ -256,55 +257,17 @@ function showPage(next) {
   if (page === 'reports') openReports();
 }
 
-async function switchPage() {
+function switchPage() {
   const slug = location.hash.slice(1);
   const next = pageOrder.includes(slug) ? slug : 'home';
   const from = pageOrder.indexOf(page);
   const to = pageOrder.indexOf(next);
-  const leaving = sections[from];
-  let start = { transform: 'none', opacity: 1, filter: 'blur(0px)' };
-  if (pageAnimation && leaving) {
-    const { transform, opacity, filter } = getComputedStyle(leaving);
-    start = { transform, opacity, filter };
-  }
-  pageAnimation?.cancel();
-  pageAnimation = null;
-
-  if (page === next || !leaving || motion.matches || document.hidden) {
-    main.classList.remove('is-switching-page');
-    if (page !== next) showPage(next);
-    else if (page === 'home' && (motion.matches || document.hidden)) stopSlide();
+  if (page === next) {
+    pageTransition.cancel();
+    if (page === 'home' && (motion.matches || document.hidden)) stopSlide();
     return;
   }
-
-  const direction = Math.sign(to - from);
-  const distance = Math.min(112, Math.max(40, window.innerWidth * .075));
-  main.classList.add('is-switching-page');
-  let transition = leaving.animate([
-    start,
-    { transform: `translateX(${-direction * distance}px)`, opacity: 0, filter: 'blur(2px)' }
-  ], { duration: 150, easing: 'cubic-bezier(.48,.02,.86,.55)', fill: 'both' });
-  pageAnimation = transition;
-
-  try {
-    await transition.finished;
-    if (pageAnimation !== transition) return;
-    showPage(next);
-    transition.cancel();
-    transition = sections[to].animate([
-      { transform: `translateX(${direction * distance}px)`, opacity: 0, filter: 'blur(2px)' },
-      { transform: 'none', opacity: 1, filter: 'blur(0px)' }
-    ], { duration: 290, easing: 'cubic-bezier(.16,1,.3,1)' });
-    pageAnimation = transition;
-    await transition.finished;
-  } catch (error) {
-    if (error.name !== 'AbortError') throw error;
-  } finally {
-    if (pageAnimation === transition) {
-      pageAnimation = null;
-      main.classList.remove('is-switching-page');
-    }
-  }
+  return pageTransition.run(sections[from], sections[to], to - from, () => showPage(next));
 }
 
 startHomeEffects(motion);

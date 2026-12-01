@@ -1,12 +1,15 @@
 import { site, text } from '../site.config.js';
 import { api, button, element, errorMessage } from '../servers.js';
+import { createViewTransition } from './view-transition.js';
 
+const content = document.getElementById('reports-content');
+const reportTransition = createViewTransition(content.parentElement);
 const list = document.getElementById('reports-list');
 const status = document.getElementById('reports-status');
 const refresh = document.getElementById('refresh-reports');
 const more = document.getElementById('reports-more');
 const viewSwitch = document.getElementById('reports-switch');
-const viewControls = viewSwitch.querySelectorAll('[data-report-view]');
+const reportModes = Array.from(viewSwitch.querySelectorAll('input'), option => option.value);
 const playerSearch = document.getElementById('report-player-search');
 const searchForm = document.getElementById('report-player-search-form');
 const searchInput = document.getElementById('report-player-query');
@@ -139,28 +142,44 @@ function banBadge() {
 
 async function loadGroups(view, append = false) {
   const load = ++view.listLoad;
+  const mode = view.mode;
   const isCurrent = () => currentView === view && view.listLoad === load;
   refresh.disabled = more.disabled = true;
   if (!append) {
-    more.hidden = true;
     view.next = null;
     status.textContent = text('loading');
   }
   try {
     const page = await snapshot(view, append ? { before: view.next } : {});
     if (!isCurrent()) return;
-    const cards = page.groups.map(group => reportGroup(group, view));
-    if (append) list.append(...cards);
-    else list.replaceChildren(...(cards.length ? cards : [
-      element('p', 'empty-state', text(view.mode === 'banned' ? 'noBannedPlayers' : 'noReports'))
-    ]));
-    fitReportPreviews();
-    status.textContent = page.refreshedAt ? text('reportsUpdated', { date: formatDate.format(page.refreshedAt * 1000) })
-      : text('reportsNotRefreshed');
-    view.next = page.next;
-    more.hidden = view.next == null;
+    const render = () => {
+      if (!isCurrent()) return false;
+      const cards = page.groups.map(group => reportGroup(group, view));
+      if (append) list.append(...cards);
+      else list.replaceChildren(...(cards.length ? cards : [
+        element('p', 'empty-state', text(mode === 'banned' ? 'noBannedPlayers' : 'noReports'))
+      ]));
+      view.displayedMode = mode;
+      playerSearch.hidden = !view.reviewer || mode !== 'banned';
+      fitReportPreviews();
+      status.textContent = page.refreshedAt ? text('reportsUpdated', { date: formatDate.format(page.refreshedAt * 1000) })
+        : text('reportsNotRefreshed');
+      view.next = page.next;
+      more.hidden = view.next == null;
+    };
+    const offset = view.displayedMode ? reportModes.indexOf(mode) - reportModes.indexOf(view.displayedMode) : 0;
+    if (offset) await reportTransition.run(content, content, offset, render);
+    else render();
   } catch (error) {
-    if (isCurrent()) status.textContent = errorMessage(error);
+    if (isCurrent()) {
+      if (view.displayedMode !== mode) {
+        list.replaceChildren();
+        playerSearch.hidden = !view.reviewer || mode !== 'banned';
+        view.displayedMode = mode;
+      }
+      status.textContent = errorMessage(error);
+      more.hidden = view.next == null;
+    }
   } finally {
     if (isCurrent()) {
       refresh.disabled = Boolean(view.refreshing);
@@ -170,10 +189,8 @@ async function loadGroups(view, append = false) {
 }
 
 function setReportView(view, mode) {
+  reportTransition.cancel();
   view.mode = mode;
-  list.replaceChildren();
-  playerSearch.hidden = !view.reviewer || mode !== 'banned';
-  for (const control of viewControls) control.setAttribute('aria-pressed', String(control.dataset.reportView === mode));
   return loadGroups(view);
 }
 
@@ -210,6 +227,7 @@ async function searchPlayers(view, term) {
 
 export function closeReports() {
   currentView = null;
+  reportTransition.cancel();
   if (detail.open) detail.close();
   if (actionDialog.open) actionDialog.close();
   detailTitle.textContent = detailMeta.textContent = detailReason.textContent = '';
@@ -232,15 +250,16 @@ export async function openReports() {
     view.endpoint = view.reviewer ? 'review/report-snapshot' : 'reports';
     refresh.hidden = !view.reviewer;
     viewSwitch.hidden = false;
+    viewSwitch.querySelector('input[value="reported"]').checked = true;
     await setReportView(view, 'reported');
   } catch (error) {
     if (view === currentView) status.textContent = errorMessage(error);
   }
 }
 
-for (const control of viewControls) control.addEventListener('click', () => {
+viewSwitch.addEventListener('change', event => {
   const view = currentView;
-  if (view?.mode && view.mode !== control.dataset.reportView) setReportView(view, control.dataset.reportView);
+  if (view?.mode && view.mode !== event.target.value) setReportView(view, event.target.value);
 });
 
 searchForm.addEventListener('submit', (event) => {

@@ -19,7 +19,7 @@ a { color: inherit; }
 
 .site-header { padding-block: 20px 18px; }
 
-main.is-switching-page { overflow-x: clip; }
+.is-switching-view { overflow-x: clip; }
 
 body[data-page="home"] .site-header {
   position: absolute;
@@ -573,27 +573,15 @@ body[data-page="home"] .site-footer { margin-block-start: 0; }
 .record-key code { font-family: var(--es-mono); overflow-wrap: anywhere; }
 .empty-state { grid-column: 1 / -1; margin-block: 9px; color: var(--es-muted); }
 
-.reports-heading {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 14px;
-}
+.reports-heading { flex-wrap: wrap; }
 
-.reports-toolbar,
-.reports-switch {
+.reports-toolbar {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
   gap: 6px;
-}
-
-.reports-toolbar { justify-content: flex-end; flex-wrap: wrap; }
-.reports-switch { padding: 4px; background: color-mix(in srgb, var(--es-ink) 8%, var(--es-cream)); }
-.es-ui .reports-switch .es-button { min-block-size: 36px; padding: 6px 16px; }
-.es-ui .reports-switch .es-button[aria-pressed="true"] {
-  --es-surface: var(--es-gold);
-  --es-edge: var(--es-gold);
+  margin-inline-start: auto;
 }
 
 .report-player-search { margin-block-end: 14px; }

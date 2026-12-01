@@ -1,4 +1,5 @@
 import { copy, site, text } from './site.config.js';
+import { createViewTransition } from './assets/view-transition.js';
 
 const form = document.getElementById('application-form');
 const submit = document.getElementById('submit-application');
@@ -14,6 +15,8 @@ const reviewList = document.getElementById('review-list');
 const serverList = document.getElementById('server-list');
 const serverSummary = document.getElementById('server-summary');
 const serverFilters = document.getElementById('server-filters');
+const serverViews = Array.from(serverFilters.querySelectorAll('input'));
+const serverTransition = createViewTransition(serverList.parentElement);
 const nameCount = document.getElementById('server-name-count');
 const refresh = document.getElementById('refresh-servers');
 const dateFormat = new Intl.DateTimeFormat(site.locale, { dateStyle: 'medium', timeStyle: 'short' });
@@ -25,6 +28,7 @@ let keyVersion = 0;
 let serverRefreshTimer;
 let serverListOpen = false;
 let publicServers = null;
+let displayedServerFilter = serverFilters.querySelector('input:checked');
 let canViewAddresses = false;
 let serverNameMaxBytes = null;
 
@@ -337,6 +341,8 @@ export async function openPublicServers() {
 export function closePublicServers() {
   serverListOpen = false;
   clearTimeout(serverRefreshTimer);
+  serverTransition.cancel();
+  displayedServerFilter = serverFilters.querySelector('input:checked');
   publicServers = null;
   canViewAddresses = false;
   serverList.replaceChildren();
@@ -344,7 +350,7 @@ export function closePublicServers() {
 
 function renderPublicServers() {
   if (!publicServers) return;
-  const serverFilter = serverFilters.querySelector('input:checked').value;
+  const serverFilter = displayedServerFilter.value;
   const servers = publicServers.filter(record => {
     if (serverFilter === 'online') return isOnline(record);
     if (serverFilter === 'offline') return !isOnline(record);
@@ -354,7 +360,14 @@ function renderPublicServers() {
   setList(serverList, servers, publicServerCard, 'noServers');
 }
 
-serverFilters.addEventListener('change', renderPublicServers);
+serverFilters.addEventListener('change', event => {
+  const next = event.target;
+  const offset = serverViews.indexOf(next) - serverViews.indexOf(displayedServerFilter);
+  serverTransition.run(publicServers && serverList, serverList, offset, () => {
+    displayedServerFilter = next;
+    renderPublicServers();
+  });
+});
 
 form.addEventListener('input', (event) => {
   event.target.removeAttribute('aria-invalid');
