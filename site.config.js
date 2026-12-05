@@ -2,7 +2,7 @@ export const site = {
   locale: 'zh-CN',
   brand: { name: 'EastStar', short: '伊斯特' },
   links: {
-    releases: 'https://github.com/superwfox/EastStar/releases/latest',
+    releases: 'https://cnb.cool/EastStarCNB/EastStar/-/releases/latest',
     qq: 'https://qm.qq.com/q/bg0fiK1Yl2',
     community: 'https://qm.qq.com/q/mOMamvWjhS',
     docs: 'https://eaststar-document.pages.dev/'
@@ -165,8 +165,8 @@ const messages = {
     applicants: '申请人 @{login}',
     downloadTitle: '下载 {brand} 客户端',
     downloadDescription: '选择下载渠道。',
-    github: 'GitHub',
-    githubDownload: '下载官方发布包',
+    releaseProvider: 'CNB',
+    releaseDownload: '下载官方发布包',
     qqGroup: 'QQ 交流群',
     qqDownload: '进群下载客户端',
     close: '关闭',
