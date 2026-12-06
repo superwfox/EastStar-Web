@@ -118,6 +118,11 @@ function publicServerCard(record) {
   const matchData = element('span', tagClass, text(record.matchData ? 'matchDataOn' : 'matchDataOff'));
   matchData.dataset.active = Boolean(record.matchData);
   tags.append(status, matchData);
+  if (online && Number.isInteger(record.playerCount) && Number.isInteger(record.maxPlayers) && record.maxPlayers > 0) {
+    const players = element('span', tagClass, text('playersLabel', { current: record.playerCount, max: record.maxPlayers }));
+    if (record.playerCount > 0) players.dataset.active = 'true';
+    tags.append(players);
+  }
   if (record.map) {
     const name = Object.hasOwn(copy.maps, record.map) ? copy.maps[record.map] : record.map;
     tags.append(element('span', tagClass, text('mapLabel', { value: name })));
@@ -312,6 +317,12 @@ export async function openHost() {
   }
 }
 
+function scheduleServerRefresh() {
+  clearTimeout(serverRefreshTimer);
+  if (!serverListOpen || document.visibilityState === 'hidden') return;
+  serverRefreshTimer = setTimeout(openPublicServers, 30000);
+}
+
 export async function openPublicServers() {
   serverListOpen = true;
   clearTimeout(serverRefreshTimer);
@@ -329,12 +340,7 @@ export async function openPublicServers() {
     serverSummary.textContent = errorMessage(error);
   } finally {
     refresh.disabled = false;
-    if (serverListOpen) {
-      // Leave time for the PC to claim the scheduled task and the game server to reply.
-      const lastPublishedWindow = Date.now() - 120000;
-      const interval = new Date(lastPublishedWindow).getUTCHours() < 17 ? 300000 : 1800000;
-      serverRefreshTimer = setTimeout(openPublicServers, interval - lastPublishedWindow % interval);
-    }
+    scheduleServerRefresh();
   }
 }
 
@@ -404,6 +410,14 @@ form.addEventListener('submit', async (event) => {
 
 cancelEdit.addEventListener('click', resetForm);
 refresh.addEventListener('click', openPublicServers);
+document.addEventListener('visibilitychange', () => {
+  if (!serverListOpen) return;
+  if (document.visibilityState === 'hidden') {
+    clearTimeout(serverRefreshTimer);
+    return;
+  }
+  openPublicServers();
+});
 logout.addEventListener('click', async () => {
   logout.disabled = true;
   hideServerKeys();

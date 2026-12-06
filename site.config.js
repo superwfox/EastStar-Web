@@ -131,6 +131,7 @@ const messages = {
     },
     qqLabel: 'QQ 群 {value}',
     mapLabel: '地图 {value}',
+    playersLabel: '玩家 {current}/{max}',
     maps: {
       mp_angel_city: '天使城',
       mp_beacon: '信标',
