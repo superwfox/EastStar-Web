@@ -273,12 +273,12 @@ output { margin-right: auto; color: var(--accent); font-size: 14px; }
 .cover .action { background: #191819ed; }
 .action.primary { background: var(--es-gold); border-color: transparent; color: var(--es-ink); }
 .action[aria-pressed="true"] svg { fill: currentColor; }
-.action:hover:enabled, [data-state="hover"] .action {
+.action:hover:is(:enabled, .home-page a[href]), [data-state="hover"] .action {
   --gap: 9px;
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 12%, var(--inset));
 }
-.action.primary:hover:enabled, [data-state="hover"] .primary { background: #ffc577; }
+.action.primary:hover:is(:enabled, .home-page a[href]), [data-state="hover"] .primary { background: #ffc577; }
 .action:active:enabled, [data-state="active"] .action { --gap: 2px; background: var(--panel); }
 .action.primary:active:enabled, [data-state="active"] .primary { background: var(--es-gold-active); }
 .action:focus-visible, [data-state="focus"] .action { outline: 2px solid var(--accent); outline-offset: 10px; }

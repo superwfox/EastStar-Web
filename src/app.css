@@ -42,6 +42,7 @@ footer .site-footer span { color: #f5f5f5; }
   margin-inline-start: 5%;
   padding: 36px 46px;
   background: rgb(0 0 0 / 72%);
+  backdrop-filter: blur(8px);
   color: var(--es-cream);
   --corner: var(--accent);
 }
@@ -57,7 +58,6 @@ footer .site-footer span { color: #f5f5f5; }
 }
 .home-page .community-copy p { color: var(--muted); }
 .community-copy .action { margin-top: 28px; }
-.home-page a.action:hover { background: #ffc577; }
 .home-page a.action svg { width: 1em; height: 1em; }
 .workspace { padding-block: 36px 64px; overflow-wrap: anywhere; }
 .workspace .heading { margin: 10px 0 28px; }
@@ -96,7 +96,7 @@ footer .site-footer span { color: #f5f5f5; }
 .list-tools { min-height: 40px; margin: -8px 0 18px; }
 .server-grid, .entry-grid { display:grid; gap: 28px; grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr)); }
 .server { display:flex; flex-direction:column; --arm:42px; --leg:25px; }
-.server:is(:hover,:focus-within) { z-index: 3; border-color: #f4ae5280; }
+.server:is(:hover,:focus-within) { z-index: 3; }
 .server-tip {
   top: auto;
   right: auto;
@@ -129,18 +129,6 @@ footer .site-footer span { color: #f5f5f5; }
 }
 .server:focus-within .server-tip { transition-delay: 0s; }
 @media (prefers-reduced-motion:no-preference) {
-  :is(.panel, .inset) {
-    transition: scale .32s cubic-bezier(.2,.8,.2,1), translate .4s cubic-bezier(.2,.8,.2,1), border-color .3s;
-  }
-  :is(.panel, .inset):hover:where(:not(:has(.inset:hover))) {
-    scale: 1.02;
-    --gap: 10px;
-    --corner: var(--accent);
-  }
-  .home-page .community-card:hover { --gap: 12px; }
-  .frame.inset:hover { --gap: 6px; }
-  .server:is(:hover,:focus-within) { translate: 0 -5px; }
-  .server:is(:hover,:focus-within) { box-shadow:0 10px 20px #0005; }
   .server:not(:hover,:focus-within) .server-tip { transform:translate(-50%, 9px) scale(.97); }
   .server.tip-below:not(:hover,:focus-within) .server-tip { transform:translate(-50%, -9px) scale(.97); }
 }
