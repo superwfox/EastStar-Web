@@ -75,7 +75,9 @@ function placeTip(event) {
           <span><Icon name="map" />{{ copy.maps[s.map] || s.map || '—' }}</span>
           <span><Icon name="users" />{{ s.playerCount ?? '—' }} / {{ s.maxPlayers ?? '—' }}</span>
         </div>
-        <div class="capacity" :style="{ '--capacity': (s.maxPlayers ? s.playerCount/s.maxPlayers*100 : 0)+'%' }"></div>
+        <div class="capacity" aria-hidden="true" :style="{ '--slots': s.maxPlayers || 1 }">
+          <span v-for="slot in (s.maxPlayers || 0)" :key="slot" :class="{ occupied: slot <= s.playerCount }"></span>
+        </div>
         <div class="guide server-tip" role="tooltip" :id="'server-tip-'+s.id">
           <span><Icon name="upload" />{{ text(s.matchData ? 'matchDataOn' : 'matchDataOff') }}</span>
           <a v-if="s.qq?.startsWith('https://qm.qq.com/')" :href="s.qq" target="_blank" rel="noopener noreferrer"><Icon name="chat" />{{ text('qqGroup') }} ↗</a>

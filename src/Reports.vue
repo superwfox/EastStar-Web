@@ -43,7 +43,7 @@ const {mode,admin,updated,search,query,results,groups,action,detail,dialog,next,
           <button class="frame action" v-if="admin" @click="ask(player)">{{ text(player.banned?'unbanPlayer':'banPlayer') }}</button>
         </div>
         <div v-if="admin && player.records.length" class="entry-grid">
-          <article v-for="entry in player.records" :key="entry.id" class="inset report">
+          <article v-for="entry in player.records" :key="entry.id" class="frame inset report">
             <div class="row">
               <h3>{{ text('reportAuthor',{reporter:entry.by}) }}</h3>
               <button v-if="!player.banned" class="plain icon" :aria-label="text('deleteReport')" :title="text('deleteReport')" @click="ask(player,entry)"><Icon name="close" /></button>

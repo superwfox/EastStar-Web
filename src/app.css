@@ -72,7 +72,15 @@ footer .site-footer span { color: #f5f5f5; }
 .workspace .accent, .workspace .online, .prep h2 svg, .metrics svg { color: var(--accent); }
 .workspace h2 small, .workspace h3 small, .workspace p code { margin-left: 12px; }
 .workspace code { font-size: 13px; color: var(--muted); }
-.inset { padding: 18px 20px; background: var(--inset); border: 1px solid var(--line); border-radius: 9px; }
+.inset {
+  --arm: 32px;
+  --leg: 18px;
+  --radius: 9px;
+  --gap: 4px;
+  --corner: var(--quiet);
+  padding: 18px 20px;
+  background: var(--inset);
+}
 .host-layout { display: grid; grid-template-columns: minmax(0,1fr); gap: 32px; align-items:start; }
 .prep { --corner: var(--quiet); }
 .prep h2 { display: flex; align-items: center; gap: 12px; }
@@ -121,7 +129,16 @@ footer .site-footer span { color: #f5f5f5; }
 }
 .server:focus-within .server-tip { transition-delay: 0s; }
 @media (prefers-reduced-motion:no-preference) {
-  .server { transition: translate .4s cubic-bezier(.2,.8,.2,1), border-color .3s; }
+  :is(.panel, .inset) {
+    transition: scale .32s cubic-bezier(.2,.8,.2,1), translate .4s cubic-bezier(.2,.8,.2,1), border-color .3s;
+  }
+  :is(.panel, .inset):hover:where(:not(:has(.inset:hover))) {
+    scale: 1.02;
+    --gap: 10px;
+    --corner: var(--accent);
+  }
+  .home-page .community-card:hover { --gap: 12px; }
+  .frame.inset:hover { --gap: 6px; }
   .server:is(:hover,:focus-within) { translate: 0 -5px; }
   .server:is(:hover,:focus-within) { box-shadow:0 10px 20px #0005; }
   .server:not(:hover,:focus-within) .server-tip { transform:translate(-50%, 9px) scale(.97); }
@@ -139,7 +156,10 @@ footer .site-footer span { color: #f5f5f5; }
 .server p { margin-bottom: 24px; }
 .server code { margin: -10px 0 20px; }
 .metrics { margin-top:auto; padding:16px 0; border-top:1px solid var(--line); }
-.capacity { height:5px; background:linear-gradient(90deg,var(--accent) var(--capacity),var(--line) var(--capacity)); mask:repeating-linear-gradient(110deg,#000 0 9px,transparent 9px 12px); }
+.capacity { display:flex; height:5px; margin-inline:1px; transform:skewX(-20deg); gap:min(3px, calc(25% / var(--slots))); }
+.capacity:empty, .capacity > span { background:var(--line); }
+.capacity > span { flex:1; }
+.capacity > .occupied { background:var(--accent); }
 .lookup { margin-bottom:24px; }
 .lookup .entry { flex:1; margin:0 14px; }
 .matched { border-top:1px solid var(--line); padding-top:20px; margin-top:20px; }

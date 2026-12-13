@@ -18,7 +18,7 @@ const {session,signedIn,admin,applications,reviews,draft,editing,field,feedback,
         <h2><Icon name="host" />{{ text('preparation') }}</h2>
         <p>{{ text('hostLead') }}</p>
         <div class="connection-options">
-          <div v-for="key in ['publicDevice','frp']" :key="key" class="inset">
+          <div v-for="key in ['publicDevice','frp']" :key="key" class="frame inset">
             <h3>{{ text(key) }}</h3><p>{{ text(key+'Text') }}</p>
           </div>
         </div>
