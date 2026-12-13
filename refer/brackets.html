@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>分离角框 · EastStar 设计参考</title>
+    <link rel="icon" href="../assets/EastStar.ico">
+    <link rel="stylesheet" href="eaststar-ui.css">
+    <link rel="stylesheet" href="brackets.css">
+    <script defer src="brackets.js"></script>
+  </head>
+  <body class="es-ui bracket-demo">
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.5 7.2 1-5.2 5.1 1.2 7.1L12 18.3l-6.3 3.4 1.2-7.1-5.2-5.1 7.2-1Z"/></symbol>
+      <symbol id="users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2 20v-1a6 6 0 0 1 6-5h2a6 6 0 0 1 6 5v1M16 5a3.4 3.4 0 0 1 0 6.5M18 14.5q4 1 4 5.5"/></symbol>
+      <symbol id="map" viewBox="0 0 24 24"><path d="m2 5 7-3 6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17m6-14v17"/></symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+      <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></symbol>
+      <symbol id="moon" viewBox="0 0 24 24"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/></symbol>
+      <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 2.8c-.8.3-1 .8-1 1.7M12 17h.01"/></symbol>
+      <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+    </svg>
+    <header class="bar frame">
+      <a class="brand" href="brackets.html"><img src="../assets/EastStar.ico" width="36" height="36" alt="">EastStar</a>
+      <nav aria-label="设计参考">
+        <a href="brackets.html" aria-current="page">组件预览</a>
+      </nav>
+      <button type="button" class="plain icon" id="theme" aria-label="切换到浅色背景" title="切换到浅色背景">
+        <svg aria-hidden="true"><use href="#sun"/></svg>
+      </button>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>分离角框</h1>
+        <div class="segments frame" role="group" aria-label="预览模式">
+          <button type="button" aria-controls="composition" aria-pressed="true">组合预览</button>
+          <button type="button" aria-controls="states" aria-pressed="false">交互状态</button>
+        </div>
+      </div>
+      <div id="composition">
+        <div class="cards">
+          <article class="frame cover">
+            <div class="landscape" aria-hidden="true"></div>
+            <img class="titan" src="../assets/home/titan-foreground.webp" alt="">
+            <div class="cover-copy">
+              <div class="status"><span class="online">在线</span><span data-server="type">正式服</span></div>
+              <h2 data-server="name">EastStar 社区服</h2>
+              <p data-server="description">经典消耗战，欢迎新老铁驭加入。</p>
+              <div class="actions">
+                <button class="action frame" id="details" type="button" aria-haspopup="dialog">
+                  查看详情 <svg aria-hidden="true"><use href="#arrow"/></svg>
+                </button>
+                <button class="action frame icon" id="favorite" type="button" aria-pressed="false" aria-label="收藏服务器" title="收藏服务器">
+                  <svg aria-hidden="true"><use href="#star"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+          <article class="frame stat">
+            <svg aria-hidden="true"><use href="#users"/></svg>
+            <div><h3>在线人数</h3><strong>12 <small>/ 16</small></strong></div>
+            <span class="meter" aria-hidden="true"></span>
+          </article>
+          <article class="frame stat">
+            <svg aria-hidden="true"><use href="#map"/></svg>
+            <div><h3>当前地图</h3><strong>天使城</strong></div>
+          </article>
+        </div>
+        <form class="frame settings" id="settings">
+          <div class="row">
+            <h2>服务器设置</h2>
+            <button class="plain icon" type="button" aria-label="操作指引" aria-expanded="false" aria-controls="guide" id="help-toggle">
+              <svg aria-hidden="true"><use href="#help"/></svg>
+            </button>
+            <aside class="guide" id="guide" hidden>
+              <strong>预览设置</strong>
+              <p>保存后，左侧卡片和详情会同步更新。刷新页面可恢复示例。</p>
+              <button type="button" class="plain" id="dismiss">知道了</button>
+            </aside>
+          </div>
+          <label class="field">服务器名称
+            <span class="entry frame"><input name="name" required minlength="2" maxlength="24" value="EastStar 社区服" autocomplete="off"></span>
+          </label>
+          <fieldset class="types">
+            <legend>服务器类型</legend>
+            <div class="segments">
+              <label><input type="radio" name="type" value="正式服" checked><span>正式服</span></label>
+              <label><input type="radio" name="type" value="娱乐服"><span>娱乐服</span></label>
+            </div>
+          </fieldset>
+          <label class="field">简介
+            <span class="entry frame"><textarea name="description" maxlength="80" rows="2" placeholder="填写服务器简介">经典消耗战，欢迎新老铁驭加入。</textarea></span>
+          </label>
+          <div class="actions">
+            <output id="feedback" role="status"></output>
+            <button class="plain" type="reset">重置</button>
+            <button class="action frame primary" type="submit"><svg aria-hidden="true"><use href="#check"/></svg>保存设置</button>
+          </div>
+        </form>
+      </div>
+      <div class="frame" id="states" hidden>
+        <table>
+          <thead><tr><th scope="col">状态</th><th scope="col">主按钮</th><th scope="col">次按钮</th><th scope="col">图标按钮</th><th scope="col">输入框</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </main>
+    <dialog class="frame" id="server-dialog" aria-labelledby="dialog-title">
+      <div class="row">
+        <h2 id="dialog-title" data-server="name">EastStar 社区服</h2>
+        <button type="button" class="plain icon" id="close-dialog" aria-label="关闭详情" autofocus>
+          <svg aria-hidden="true"><use href="#close"/></svg>
+        </button>
+      </div>
+      <p data-server="description">经典消耗战，欢迎新老铁驭加入。</p>
+      <dl>
+        <div><dt>服务器类型</dt><dd data-server="type">正式服</dd></div>
+        <div><dt>当前地图</dt><dd>天使城</dd></div>
+        <div><dt>在线人数</dt><dd>12 / 16</dd></div>
+      </dl>
+    </dialog>
+  </body>
+</html>
