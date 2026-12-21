@@ -5,7 +5,7 @@ import Icon from './Icon.vue'
 import Segments from './Segments.vue'
 
 const {session,signedIn,admin,applications,reviews,draft,editing,field,feedback,busy,shownKey,limit,bytes,locked,
-  load,logout,save,reset,edit,decide,toggleKey,copyKey} = useHost()
+  load,logout,save,reset,edit,decide,removeServer,toggleKey,copyKey} = useHost()
 </script>
 
 <template>
@@ -74,7 +74,8 @@ const {session,signedIn,admin,applications,reviews,draft,editing,field,feedback,
           </div>
           <div class="actions" v-if="section === 'mine' && ['pending','approved'].includes(server.status)">
             <button v-if="server.status === 'pending'" class="plain" @click="decide(server)" :disabled="busy">{{ text('withdraw') }}</button>
-            <button v-else class="plain" @click="toggleKey(server)" :disabled="busy" :aria-expanded="shownKey?.id===server.id">{{ text(shownKey?.id === server.id ? 'hideKey' : 'showKey') }}</button>
+            <button v-else class="plain" @click="removeServer(server)" :disabled="busy">{{ text('removeServer') }}</button>
+            <button v-if="server.status === 'approved'" class="plain" @click="toggleKey(server)" :disabled="busy" :aria-expanded="shownKey?.id===server.id">{{ text(shownKey?.id === server.id ? 'hideKey' : 'showKey') }}</button>
             <button class="frame action" @click="edit(server)" :disabled="busy">{{ text('edit') }}</button>
           </div>
           <div v-else-if="section==='review'" class="actions">

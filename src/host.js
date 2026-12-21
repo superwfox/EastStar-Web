@@ -106,6 +106,17 @@ export function useHost() {
       await loadLists()
     })
   }
+  function removeServer(server) {
+    if (busy.value || server.status !== 'approved') return
+    hideKey()
+    if (!window.confirm(text('confirmRemoval',server))) return
+    return run(async()=>{
+      await api('applications/'+server.id,'DELETE',{revision:server.revision})
+      if (editing.value?.id===server.id) reset()
+      applications.value = applications.value.filter(item=>item.id!==server.id)
+      feedback.value = text('serverRemoved')
+    })
+  }
   function toggleKey(server) {
     const close = shownKey.value?.id===server.id
     hideKey()
@@ -133,5 +144,5 @@ export function useHost() {
     window.removeEventListener('pagehide',hideKey)
   })
   return {session,signedIn,admin,applications,reviews,draft,editing,field,feedback,busy,shownKey,limit,bytes,locked,
-    load,logout,save,reset,edit,decide,toggleKey,copyKey}
+    load,logout,save,reset,edit,decide,removeServer,toggleKey,copyKey}
 }
