@@ -24,10 +24,10 @@ onMounted(() => startHomeEffects(matchMedia('(prefers-reduced-motion: reduce)'))
       <div class="install-haze" aria-hidden="true"></div>
       <div class="site-shell install-content">
         <img class="install-foreground" src="../assets/home/titan-foreground.webp" alt="" width="794" height="817" loading="lazy">
-        <article class="frame panel install-panel">
+        <article class="install-panel">
           <h2>{{ text('installTitle') }}</h2>
           <p>{{ text('installLead') }}</p>
-          <a class="frame action primary start-link" :href="site.links.installDocs" target="_blank" rel="noopener noreferrer">{{ text('start') }}<Icon name="arrow" /></a>
+          <a class="action primary start-link" :href="site.links.installDocs" target="_blank" rel="noopener noreferrer">{{ text('start') }}<Icon name="arrow" /></a>
         </article>
       </div>
       <div class="install-near-dune" aria-hidden="true"></div>

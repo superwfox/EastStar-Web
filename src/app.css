@@ -37,17 +37,34 @@ footer .site-footer span { color: #f5f5f5; }
 .home-page { background: #000; }
 .home-page .install-transition, .home-page .community { background: #000; }
 .home-page .install-panel {
+  position: relative;
   z-index: 1;
   justify-self: start;
-  margin-inline-start: 5%;
-  padding: 36px 46px;
-  background: rgb(0 0 0 / 72%);
-  backdrop-filter: blur(8px);
-  color: var(--es-cream);
-  --corner: var(--accent);
+  width: min(545px, max(360px, 47%), 100%);
+  padding: 34px 42px;
+  color: var(--es-ink);
 }
-.install-panel p { margin: 10px 0 28px; font-size: 20px; }
-.home-page .start-link { padding: 14px 26px; font-size: 19px; }
+.install-panel::before, .install-panel::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--es-gold);
+  clip-path: polygon(32px 0, calc(100% - 58.8px) 0, calc(100% - 64px) 13px,
+    calc(100% - 5.2px) 13px, calc(100% - 32px) 100%, 0 100%);
+}
+.install-panel::after { inset: 2px; background: var(--es-cream); }
+.home-page .install-panel p { margin: 10px 0 28px; font-size: 20px; color: var(--es-muted); }
+.home-page .start-link {
+  display: flex;
+  width: fit-content;
+  margin-inline-start: auto;
+  padding: 14px 26px;
+  font-size: 19px;
+  border-radius: 0;
+  clip-path: polygon(8px 0, calc(100% - 14px) 0, calc(100% - 16px) 5px,
+    calc(100% - 2px) 5px, calc(100% - 8px) 100%, 0 100%);
+}
 .home-page .community-card {
   --corner: var(--accent);
   --arm: 82px;
