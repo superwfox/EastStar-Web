@@ -90,6 +90,7 @@ const messages = {
     reviewed: '审核结果已更新。',
     edit: '编辑',
     removeServer: '删除服务器',
+    confirmEndpoint: '修改{fields}需要重新审核，确定吗？\n确认后服务器将立即下线，审核通过后才能重新开服。',
     confirmRemoval: '确定删除「{name}」（{host}:{port}）吗？\n服务器将从列表移除，开服码立即失效，在线连接将中断。历史对局保留。此操作无法撤销。',
     serverRemoved: '服务器已删除，原开服码已失效。',
     withdraw: '撤回申请',

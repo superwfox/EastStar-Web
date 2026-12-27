@@ -88,12 +88,18 @@ export function useHost() {
       return
     }
     const old = editing.value
+    const fields = []
+    if (old?.status === 'approved') {
+      if (draft.host.trim().toLowerCase() !== old.host) fields.push(' IP / 域名')
+      if (Number(draft.port) !== old.port) fields.push('端口')
+      if (fields.length && !window.confirm(text('confirmEndpoint',{fields:fields.join('和')}))) return
+    }
     return run(async()=>{
       const data = {...draft,port:Number(draft.port)}
       if (old) await api('applications/'+old.id,'PATCH',{...data,revision:old.revision})
       else await api('applications','POST',data)
       reset()
-      feedback.value = text(old?'saved':'submitted')
+      feedback.value = text(old && !fields.length?'saved':'submitted')
       await loadLists()
     })
   }

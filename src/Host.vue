@@ -40,8 +40,8 @@ const {session,signedIn,admin,applications,reviews,draft,editing,field,feedback,
         </div>
         <small>{{ text(draft.type+'Text') }}</small>
         <div class="endpoints">
-          <label class="field">{{ text('address') }}<span class="frame entry"><input v-model="draft.host" maxlength="253" placeholder="play.example.com" required :disabled="locked"></span></label>
-          <label class="field">{{ text('port') }}<span class="frame entry"><input v-model="draft.port" type="number" min="1" max="65535" required :disabled="locked"></span></label>
+          <label class="field">{{ text('address') }}<span class="frame entry"><input v-model="draft.host" maxlength="253" placeholder="play.example.com" required :disabled="busy"></span></label>
+          <label class="field">{{ text('port') }}<span class="frame entry"><input v-model="draft.port" type="number" min="1" max="65535" required :disabled="busy"></span></label>
         </div>
         <label class="field">{{ text('name') }} <small v-if="limit">{{ text('nameBytes',{count:bytes,limit}) }}</small><span class="frame entry"><input v-model="draft.name" ref="field" required minlength="2" placeholder="例如 晨星训练场"></span></label>
         <label class="field">{{ text('qq') }}<span class="frame entry"><input v-model="draft.qq" maxlength="160" placeholder="群号或邀请链接"></span></label>
